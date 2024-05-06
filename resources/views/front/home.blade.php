@@ -1,0 +1,474 @@
+@extends('front.layouts.master')
+@section('content')
+<style>
+.search-container {
+    position: relative;
+    width: 100%;
+    border-radius: 10px; /* Add border-radius for a slightly curved search box */
+}
+
+.search-results {
+    position: absolute;
+    width: 100%;
+    max-height: 200px;
+    overflow-y: auto;
+    border: 1px solid #ddd;
+    background-color: #f9f9f9;
+    z-index: 999;
+    display: none;
+    border-radius: 10px; /* Add border-radius for a slightly curved autocomplete search results box */
+    top: calc(100% + 10px);
+}
+
+/* Ensure search results are displayed below the search input on smaller screens */
+@media (max-width: 767px) {
+    .search-results {
+        top: calc(100% + 10px);
+        left: 0;
+    }
+}
+
+.search-results .result-item {
+    padding: 10px;
+    cursor: pointer;
+    color: #666; /* Set text color to grey */
+    text-align: left; /* Ensure text starts from the left side */
+}
+
+.search-results .result-item:hover {
+    background-color: #e3e3e3; /* Highlight background on hover */
+}
+
+/* Hide the bottom underline */
+.search-results .result-item:last-child {
+    border-bottom: none;
+}
+
+</style>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" integrity="sha512-DHSJ/kGGSAX1A+eFZyPLga5HDz76PSMNtdPfU9A7kPMzrc9QI8k0ekntucWdxrOrbQusqyWbFXQNyUj5IOaK9g==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+<section class="p-0 layout-7">
+    <div class="slider-animate home-slider slick-initialized slick-slider"><button class="slick-prev slick-arrow" aria-label="Previous" type="button" style="display: block;">Previous</button><div class="slick-list draggable"><div class="slick-track" style="opacity: 1; width: 2686px;"><div class="slick-slide slick-current slick-active" data-slick-index="0" aria-hidden="false" style="width: 1343px; position: relative; left: 0px; top: 0px; z-index: 999; opacity: 1;"><div><div style="width: 100%; display: inline-block;">
+            <div class="home text-center bg-size blur-up lazyloaded" style="background-image: url(&quot;../assets/images/books/home-slider/1.jpg&quot;); background-size: cover; background-position: center center; display: block;">
+                <img src="../assets/images/books/home-slider/1.jpg" alt="" class="bg-img blur-up lazyloaded" style="display: none;">
+                <div class="container">
+                    <div class="row">
+                        <div class="col">
+                            <div class="slider-contain">
+                                <div>
+                                    <h4 class="fadeInUp animated" data-animation-in="fadeInUp" style="opacity: 1;">welcome to book store</h4>
+                                    <h1 class="font-cormorant fadeInUp animated" data-animation-in="fadeInUp" data-delay-in="0.3" style="opacity: 1; animation-delay: 0.3s;">MUST READS</h1>
+                                    <a href="#" class="btn btn-solid fadeInUp animated" data-animation-in="fadeInUp" data-delay-in="0.5" tabindex="0" style="opacity: 1; animation-delay: 0.5s;">shop now</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div></div></div><div class="slick-slide" data-slick-index="1" aria-hidden="true" style="width: 1343px; position: relative; left: -1343px; top: 0px; z-index: 998; opacity: 0; transition: opacity 800ms ease 0s;" tabindex="-1"><div><div style="width: 100%; display: inline-block;">
+            <div class="home text-center bg-size blur-up lazyloaded" style="background-image: url(&quot;../assets/images/books/home-slider/2.jpg&quot;); background-size: cover; background-position: center center; display: block;">
+                <img src="../assets/images/books/home-slider/2.jpg" alt="" class="bg-img blur-up lazyload" style="display: none;">
+                <div class="container">
+                    <div class="row">
+                        <div class="col">
+                            <div class="slider-contain">
+                                <div>
+                                    <h4 class="" data-animation-in="fadeInUp" style="opacity: 0;">welcome to book store</h4>
+                                    <h1 class="font-cormorant" data-animation-in="fadeInUp" data-delay-in="0.3" style="opacity: 0; animation-delay: 0.3s;">MUST READS</h1>
+                                    <a href="#" class="btn btn-solid" data-animation-in="fadeInUp" data-delay-in="0.5" tabindex="-1" style="opacity: 0; animation-delay: 0.5s;">shop now</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div></div></div></div></div><button class="slick-next slick-arrow" aria-label="Next" type="button" style="display: block;">Next</button></div>
+</section>
+
+<div class="dark-layout" style="background-color: #222">
+    <div class="container">
+        <section class="section-b-space border-b">
+            <div class="row footer-theme2">
+                <div class="col-lg-12 subscribe-wrapper">
+                    <div class="subscribe-block">
+                        <form>
+                            <div class="form-group search-container">
+                                <div class="input-group" style="border: 4px solid transparent; margin-left: calc(var(--bs-border-width) * -1);">
+                                    <input type="text" name="search" style="font-size: 15px;" class="form-control" id="search" placeholder="@lang('public.search_product')">
+                                    <div class="input-group-append" style="--bs-border-width: 4px;">
+                                        <span class="input-group-text"><i class="fas fa-search"></i></span> <!-- Font Awesome search icon -->
+                                    </div>
+                                </div>
+                                <div class="search-results"></div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+</div>
+<!-- Paragraph-->
+<div class="title1 section-t-space">
+    {{-- <h4>@lang('public.special_offer')</h4> --}}
+    <h2 class="title-inner1">@lang('public.best_selling_products')</h2>
+</div>
+<div class="container">
+    <div class="row">
+        <div class="col-lg-6 offset-lg-3">
+            <div class="product-para">
+                <p class="text-center">@lang('public.latest_trends_description')</p>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- Paragraph end -->
+
+
+<!-- Product slider -->
+<section class="section-b-space pt-0 ratio_asos">
+    <div class="container">
+        <div class="row">
+            <div class="col">
+                <div class="product-4 product-m no-arrow">
+                    @foreach ($best_selling_products as $product)
+                    <div class="product-box">
+                        <div class="img-wrapper">
+                            <div class="front">
+                                <a href="{{ route('front.product.details',encrypt($product->id)) }}"><img src="{{ asset('images/products/'. $product->product_thumbnail_image) }}"
+                                        class="img-fluid blur-up lazyload bg-img" alt=""></a>
+                            </div>
+                            <div class="back">
+                                <a href="{{ route('front.product.details',encrypt($product->id)) }}"><img src="{{ asset('images/products/'. $product->product_thumbnail_image) }}"
+                                        class="img-fluid blur-up lazyload bg-img" alt=""></a>
+                            </div>
+                            @if(\Illuminate\Support\Facades\Auth::check())
+                            @php($countWishlist = \App\Models\Wishlist::where(['user_id' => auth()->user()->id, 'w_product_id' => $product->id ])->count())
+                            <div class="cart-info cart-wrap">
+                                <a
+                                    href="javascript:void(0)" title="@lang('public.add_to_wishlist')" data-pro_id="{{$product->id}}" class="updateWishlist">
+                                    <i class=" @if($countWishlist > 0) fa-solid fa-heart @else fa-regular fa-heart @endif ">
+                                    </i>
+                                </a>
+                            </div>
+                            @else
+                            <div class="cart-info cart-wrap">
+                                <a
+                                    href="javascript:void(0)" class="userLogin" title="@lang('public.add_to_wishlist')">
+                                    <i class="fa-regular fa-heart"></i>
+                                </a>
+                            </div>
+                            @endif
+                        </div>
+                        <div class="product-detail">
+                            @if(App\Models\Rating::where('rating_approval','=', 'Approved')
+                            ->where('product_id',$product->id)->sum('rating'))
+                            <?php
+                            $relatedRatingSum = App\Models\Rating::where('rating_approval','=', 'Approved')
+                                ->where('product_id',$product->id)->sum('rating');
+                            $relatedRatingCount = App\Models\Rating::where('rating_approval','=', 'Approved')
+                                ->where('product_id',$product->id)->count();
+
+                            if ($relatedRatingCount>0){
+                                $relatedAvarageRating = round($relatedRatingSum/$relatedRatingCount,2);
+                                $relatedAvarageStarRating = round($relatedRatingSum/$relatedRatingCount);
+                            }else{
+                                $relatedAvarageStarRating = 0;
+                                $relatedAvarageRating = 0;
+                            }
+                            ?>
+                            <div class="rating">
+
+                                @for($star = 1; $star <= $relatedAvarageStarRating; $star++)
+
+                                    <i class="fa fa-star" style="color: darkorange; font-size: 10px;"></i>
+                                @endfor
+
+                                @for ($j = $relatedAvarageStarRating+1; $j <= 5; $j++)
+
+                                    <i class="fa fa-star" style="color: lightgrey; font-size: 10px;"></i>
+                                @endfor
+
+                                <a href="product-default.html" class="font-xs color-gray-500">({{$relatedRatingCount}})</a>
+                            </div>
+                            @else
+                            <br>
+                            <div>
+                                <span href="javascript:void(0)" class="rating-reviews">@lang('public.no_review')</span>
+                            </div>
+                            @endif
+                            <a href="{{ route('front.product.details',encrypt($product->id)) }}">
+                                @if (app()->getLocale() == 'arab')
+                                <h6>{{$product->product_name_arabic}}</h6>
+                                @else
+                                <h6>{{$product->product_name}}</h6>
+                                @endif
+                            </a>
+                            <h4>$ {{number_format($product->product_regular_price,2)}}</h4>
+                        </div>
+                    </div>
+                    @endforeach
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+<!-- Product slider end -->
+
+
+ <!-- Paragraph-->
+ <div class="title1 section-t-space">
+    <h2 class="title-inner1">@lang('public.featured_products')</h2>
+</div>
+<div class="container">
+    <div class="row">
+        <div class="col-lg-6 offset-lg-3">
+            <div class="product-para">
+                <p class="text-center">@lang('public.latest_trends_description')</p>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- Paragraph end -->
+
+
+<!-- Product slider -->
+<section class="section-b-space pt-0 ratio_asos">
+    <div class="container">
+        <div class="row">
+            <div class="col">
+                <div class="product-4 product-m no-arrow">
+                    @foreach ($featured_products as $product)
+                    <div class="product-box">
+                        <div class="img-wrapper">
+                            <div class="front">
+                                <a href="{{ route('front.product.details',encrypt($product->id)) }}"><img src="{{ asset('images/products/'. $product->product_thumbnail_image) }}"
+                                        class="img-fluid blur-up lazyload bg-img" alt=""></a>
+                            </div>
+                            <div class="back">
+                                <a href="{{ route('front.product.details',encrypt($product->id)) }}"><img src="{{ asset('images/products/'. $product->product_thumbnail_image) }}"
+                                        class="img-fluid blur-up lazyload bg-img" alt=""></a>
+                            </div>
+                            @if(\Illuminate\Support\Facades\Auth::check())
+                            @php($countWishlist = \App\Models\Wishlist::where(['user_id' => auth()->user()->id, 'w_product_id' => $product->id ])->count())
+                            <div class="cart-info cart-wrap">
+                                <a
+                                    href="javascript:void(0)" title="@lang('public.add_to_wishlist')" data-pro_id="{{$product->id}}" class="updateWishlist">
+                                    <i class=" @if($countWishlist > 0) fa-solid fa-heart @else fa-regular fa-heart @endif ">
+                                    </i>
+                                </a>
+                            </div>
+                            @else
+                            <div class="cart-info cart-wrap">
+                                <a
+                                    href="javascript:void(0)" class="userLogin" title="@lang('public.add_to_wishlist')">
+                                    <i class="fa-regular fa-heart"></i>
+                                </a>
+                            </div>
+                            @endif
+                        </div>
+                        <div class="product-detail">
+                            @if(App\Models\Rating::where('rating_approval','=', 'Approved')
+                            ->where('product_id',$product->id)->sum('rating'))
+                            <?php
+                            $relatedRatingSum = App\Models\Rating::where('rating_approval','=', 'Approved')
+                                ->where('product_id',$product->id)->sum('rating');
+                            $relatedRatingCount = App\Models\Rating::where('rating_approval','=', 'Approved')
+                                ->where('product_id',$product->id)->count();
+
+                            if ($relatedRatingCount>0){
+                                $relatedAvarageRating = round($relatedRatingSum/$relatedRatingCount,2);
+                                $relatedAvarageStarRating = round($relatedRatingSum/$relatedRatingCount);
+                            }else{
+                                $relatedAvarageStarRating = 0;
+                                $relatedAvarageRating = 0;
+                            }
+                            ?>
+                            <div class="rating">
+
+                                @for($star = 1; $star <= $relatedAvarageStarRating; $star++)
+
+                                    <i class="fa fa-star" style="color: darkorange; font-size: 10px;"></i>
+                                @endfor
+
+                                @for ($j = $relatedAvarageStarRating+1; $j <= 5; $j++)
+
+                                    <i class="fa fa-star" style="color: lightgrey; font-size: 10px;"></i>
+                                @endfor
+
+                                <a href="product-default.html" class="font-xs color-gray-500">({{$relatedRatingCount}})</a>
+                            </div>
+                            @else
+                            <br>
+                            <div>
+                                <span href="javascript:void(0)" class="rating-reviews">@lang('public.no_review')</span>
+                            </div>
+                            @endif
+                            <a href="{{ route('front.product.details',encrypt($product->id)) }}">
+                                @if (app()->getLocale() == 'arab')
+                                <h6>{{$product->product_name_arabic}}</h6>
+                                @else
+                                <h6>{{$product->product_name}}</h6>
+                                @endif
+                            </a>
+                            <h4>$ {{number_format($product->product_regular_price,2)}}</h4>
+                        </div>
+                    </div>
+                    @endforeach
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+<!-- Product slider end -->
+
+ <!-- Paragraph-->
+ <div class="title1 section-t-space">
+    {{-- <h4>@lang('public.special_offer')</h4> --}}
+    <h2 class="title-inner1">@lang('public.popular_products')</h2>
+</div>
+<div class="container">
+    <div class="row">
+        <div class="col-lg-6 offset-lg-3">
+            <div class="product-para">
+                <p class="text-center">@lang('public.latest_trends_description')</p>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- Paragraph end -->
+
+
+<!-- Product slider -->
+<section class="section-b-space pt-0 ratio_asos">
+    <div class="container">
+        <div class="row">
+            <div class="col">
+                <div class="product-4 product-m no-arrow">
+                    @foreach ($popular_products as $product)
+                    <div class="product-box">
+                        <div class="img-wrapper">
+                            <div class="front">
+                                <a href="{{ route('front.product.details',encrypt($product->id)) }}"><img src="{{ asset('images/products/'. $product->product_thumbnail_image) }}"
+                                        class="img-fluid blur-up lazyload bg-img" alt=""></a>
+                            </div>
+                            <div class="back">
+                                <a href="{{ route('front.product.details',encrypt($product->id)) }}"><img src="{{ asset('images/products/'. $product->product_thumbnail_image) }}"
+                                        class="img-fluid blur-up lazyload bg-img" alt=""></a>
+                            </div>
+                            @if(\Illuminate\Support\Facades\Auth::check())
+                            @php($countWishlist = \App\Models\Wishlist::where(['user_id' => auth()->user()->id, 'w_product_id' => $product->id ])->count())
+                            <div class="cart-info cart-wrap">
+                                <a
+                                    href="javascript:void(0)" title="@lang('public.add_to_wishlist')" data-pro_id="{{$product->id}}" class="updateWishlist">
+                                    <i class=" @if($countWishlist > 0) fa-solid fa-heart @else fa-regular fa-heart @endif ">
+                                    </i>
+                                </a>
+                            </div>
+                            @else
+                            <div class="cart-info cart-wrap">
+                                <a
+                                    href="javascript:void(0)" class="userLogin" title="@lang('public.add_to_wishlist')">
+                                    <i class="fa-regular fa-heart"></i>
+                                </a>
+                            </div>
+                            @endif
+                        </div>
+                        <div class="product-detail">
+                            @if(App\Models\Rating::where('rating_approval','=', 'Approved')
+                            ->where('product_id',$product->id)->sum('rating'))
+                            <?php
+                            $relatedRatingSum = App\Models\Rating::where('rating_approval','=', 'Approved')
+                                ->where('product_id',$product->id)->sum('rating');
+                            $relatedRatingCount = App\Models\Rating::where('rating_approval','=', 'Approved')
+                                ->where('product_id',$product->id)->count();
+
+                            if ($relatedRatingCount>0){
+                                $relatedAvarageRating = round($relatedRatingSum/$relatedRatingCount,2);
+                                $relatedAvarageStarRating = round($relatedRatingSum/$relatedRatingCount);
+                            }else{
+                                $relatedAvarageStarRating = 0;
+                                $relatedAvarageRating = 0;
+                            }
+                            ?>
+                            <div class="rating">
+
+                                @for($star = 1; $star <= $relatedAvarageStarRating; $star++)
+
+                                    <i class="fa fa-star" style="color: darkorange; font-size: 10px;"></i>
+                                @endfor
+
+                                @for ($j = $relatedAvarageStarRating+1; $j <= 5; $j++)
+
+                                    <i class="fa fa-star" style="color: lightgrey; font-size: 10px;"></i>
+                                @endfor
+
+                                <a href="product-default.html" class="font-xs color-gray-500">({{$relatedRatingCount}})</a>
+                            </div>
+                            @else
+                            <br>
+                            <div>
+                                <span href="javascript:void(0)" class="rating-reviews">@lang('public.no_review')</span>
+                            </div>
+                            @endif
+                            <a href="{{ route('front.product.details',encrypt($product->id)) }}">
+                                @if (app()->getLocale() == 'arab')
+                                <h6>{{$product->product_name_arabic}}</h6>
+                                @else
+                                <h6>{{$product->product_name}}</h6>
+                                @endif
+                            </a>
+                            <h4>$ {{number_format($product->product_regular_price,2)}}</h4>
+                        </div>
+                    </div>
+                    @endforeach
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+<!-- Product slider end -->
+
+<section class="p-0">
+    <div class="slider-animate home-slider">
+        @foreach($sliders as $slider)
+        <div>
+            <div class="home">
+                <img src="{{ asset($slider->slider_image) }}" alt="" class="bg-img blur-up lazyload">
+                <div class="container">
+                    <div class="row">
+                        <div class="col">
+                            <div class="slider-contain product-detail">
+                                <div>
+                                    @if (app()->getLocale() == "en")
+                                        <h1 class="animated font-cormorant" data-animation-in="fadeInUp"
+                                        data-delay-in="1.3">{{ $slider->slider_title }}</h1>
+                                    <p class="animated d-lg-block d-none" data-delay-in="1.4"
+                                        data-animation-in="fadeInUp">{{ $slider->slider_description }}</p>
+                                    <a href="{{ $slider->link }}" class="btn btn-solid animated" data-animation-in="fadeInUp"
+                                        data-delay-in="0.5">shop now</a>
+                                    @else
+                                        <h1 class="animated font-cormorant" data-animation-in="fadeInUp"
+                                        data-delay-in="1.3">{{ $slider->title_arabic }}</h1>
+                                    <p class="animated d-lg-block d-none" data-delay-in="1.4"
+                                        data-animation-in="fadeInUp">{{ $slider->slider_description_arabic }}</p>
+                                    <a href="{{ $slider->link }}" class="btn btn-solid animated" data-animation-in="fadeInUp"
+                                        data-delay-in="0.5">تسوق الآن</a>
+                                    @endif
+
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        @endforeach
+    </div>
+</section>
+
+
+
+@endsection
+
