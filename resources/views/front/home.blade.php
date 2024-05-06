@@ -86,29 +86,6 @@
         </div></div></div></div></div><button class="slick-next slick-arrow" aria-label="Next" type="button" style="display: block;">Next</button></div>
 </section>
 
-<div class="dark-layout" style="background-color: #222">
-    <div class="container">
-        <section class="section-b-space border-b">
-            <div class="row footer-theme2">
-                <div class="col-lg-12 subscribe-wrapper">
-                    <div class="subscribe-block">
-                        <form>
-                            <div class="form-group search-container">
-                                <div class="input-group" style="border: 4px solid transparent; margin-left: calc(var(--bs-border-width) * -1);">
-                                    <input type="text" name="search" style="font-size: 15px;" class="form-control" id="search" placeholder="@lang('public.search_product')">
-                                    <div class="input-group-append" style="--bs-border-width: 4px;">
-                                        <span class="input-group-text"><i class="fas fa-search"></i></span> <!-- Font Awesome search icon -->
-                                    </div>
-                                </div>
-                                <div class="search-results"></div>
-                            </div>
-                        </form>
-                    </div>
-                </div>
-            </div>
-        </section>
-    </div>
-</div>
 <!-- Paragraph-->
 <div class="title1 section-t-space">
     {{-- <h4>@lang('public.special_offer')</h4> --}}

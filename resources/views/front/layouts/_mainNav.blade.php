@@ -869,7 +869,7 @@
                             @php
                                 $categories = DB::table('categories')->get();
                             @endphp
-                            
+
                             <ul @if(count($categories) > 0) id="sub-menu" @endif class="sm pixelstrap sm-vertical">
                                 @foreach($categories as $category)
                                     <li>
