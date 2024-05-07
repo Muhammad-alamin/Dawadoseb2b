@@ -38,6 +38,22 @@
 <script src="{{ asset('front/assets/js/script.js') }}"></script>
 <script src="{{ asset('front/assets/js/color-setting.js') }}"></script>
 <script src="{{ asset('front/assets/js/custom-slick-animated.js') }}"></script>
+<!-- required js for animation -->
+<script src="{{ asset('front/assets/js/slick-animation.min.js')}}"></script>
+
+
+<!-- add .slickAnimation -->
+<script>
+    $('.slider-animate').slick({
+    autoplay: true,
+    speed: 800,
+    lazyLoad: 'progressive',
+    fade: true,
+    dots: false,
+    }).slickAnimation();
+
+
+</script>
 
 <script>
 $(document).ready(function() {
@@ -229,9 +245,35 @@ $(".updateWishlist").click(function () {
         })
     });
 
-
+    //computer-screen-search
     $(document).ready(function(){
         $('#search').on('keyup', function(){
+            var query = $(this).val();
+            var searchType = $('#searchType').val();
+            $.ajax({
+                url: "/autoSearch",
+                type: "GET",
+                data: {'search': query, 'searchType': searchType},
+                success: function(data){
+                    if (data.trim() === "") {
+                        $('.search-results').hide();
+                    } else {
+                        $('.search-results').html(data).show();
+                    }
+                }
+            });
+        });
+
+        $(document).on('click', function(event) {
+            if (!$(event.target).closest('.search-container').length && !$(event.target).closest('.search-results').length) {
+                $('.search-results').hide();
+            }
+        });
+    });
+
+    //mobile-search
+    $(document).ready(function(){
+        $('#mobile-search').on('keyup', function(){
             var query = $(this).val();
             var searchType = $('#searchType').val();
             $.ajax({

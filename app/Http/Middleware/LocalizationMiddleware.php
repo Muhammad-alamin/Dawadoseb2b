@@ -6,6 +6,7 @@ use Closure;
 use Illuminate\Http\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Illuminate\Support\Facades\App;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Session;
 class LocalizationMiddleware
 {
@@ -16,16 +17,23 @@ class LocalizationMiddleware
      */
     public function handle(Request $request, Closure $next): Response
     {
-        // if(Session::get('locale') != null){
-        //     App::setLocale(Session::get('locale'));
-        // }
-        // else{
-        //     Session::put('locale','en');
-        //     App::setLocale(Session::get('locale'));
-        // }
-        // return $next($request);
+        if (Auth::check() && Auth::user()->role_as === 'vendor') {
 
-        App::setLocale('arab'); // Set the locale statically to Arabic
-        return $next($request);
+            if(Session::get('locale') != null){
+                App::setLocale(Session::get('locale'));
+            }
+            else{
+                Session::put('locale','arab');
+                App::setLocale(Session::get('locale'));
+            }
+            return $next($request);
+        }
+        else{
+
+            App::setLocale('arab'); // Set the locale statically to Arabic
+            return $next($request);
+
+        }
+
     }
 }

@@ -1,90 +1,47 @@
 @extends('front.layouts.master')
 @section('content')
-<style>
-.search-container {
-    position: relative;
-    width: 100%;
-    border-radius: 10px; /* Add border-radius for a slightly curved search box */
-}
 
-.search-results {
-    position: absolute;
-    width: 100%;
-    max-height: 200px;
-    overflow-y: auto;
-    border: 1px solid #ddd;
-    background-color: #f9f9f9;
-    z-index: 999;
-    display: none;
-    border-radius: 10px; /* Add border-radius for a slightly curved autocomplete search results box */
-    top: calc(100% + 10px);
-}
-
-/* Ensure search results are displayed below the search input on smaller screens */
-@media (max-width: 767px) {
-    .search-results {
-        top: calc(100% + 10px);
-        left: 0;
-    }
-}
-
-.search-results .result-item {
-    padding: 10px;
-    cursor: pointer;
-    color: #666; /* Set text color to grey */
-    text-align: left; /* Ensure text starts from the left side */
-}
-
-.search-results .result-item:hover {
-    background-color: #e3e3e3; /* Highlight background on hover */
-}
-
-/* Hide the bottom underline */
-.search-results .result-item:last-child {
-    border-bottom: none;
-}
-
-</style>
 
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" integrity="sha512-DHSJ/kGGSAX1A+eFZyPLga5HDz76PSMNtdPfU9A7kPMzrc9QI8k0ekntucWdxrOrbQusqyWbFXQNyUj5IOaK9g==" crossorigin="anonymous" referrerpolicy="no-referrer" />
 
-<section class="p-0 layout-7">
-    <div class="slider-animate home-slider slick-initialized slick-slider"><button class="slick-prev slick-arrow" aria-label="Previous" type="button" style="display: block;">Previous</button><div class="slick-list draggable"><div class="slick-track" style="opacity: 1; width: 2686px;"><div class="slick-slide slick-current slick-active" data-slick-index="0" aria-hidden="false" style="width: 1343px; position: relative; left: 0px; top: 0px; z-index: 999; opacity: 1;"><div><div style="width: 100%; display: inline-block;">
-            <div class="home text-center bg-size blur-up lazyloaded" style="background-image: url(&quot;../assets/images/books/home-slider/1.jpg&quot;); background-size: cover; background-position: center center; display: block;">
-                <img src="../assets/images/books/home-slider/1.jpg" alt="" class="bg-img blur-up lazyloaded" style="display: none;">
+<section class="p-0">
+    <div class="slider-animate home-slider">
+        @foreach($sliders as $slider)
+        <div>
+            <div class="home">
+                <img src="{{ asset($slider->slider_image) }}" alt="" class="bg-img blur-up lazyload">
                 <div class="container">
                     <div class="row">
                         <div class="col">
-                            <div class="slider-contain">
+                            <div class="slider-contain product-detail">
                                 <div>
-                                    <h4 class="fadeInUp animated" data-animation-in="fadeInUp" style="opacity: 1;">welcome to book store</h4>
-                                    <h1 class="font-cormorant fadeInUp animated" data-animation-in="fadeInUp" data-delay-in="0.3" style="opacity: 1; animation-delay: 0.3s;">MUST READS</h1>
-                                    <a href="#" class="btn btn-solid fadeInUp animated" data-animation-in="fadeInUp" data-delay-in="0.5" tabindex="0" style="opacity: 1; animation-delay: 0.5s;">shop now</a>
+                                    @if (app()->getLocale() == "en")
+                                        <h1 class="animated font-cormorant" data-animation-in="fadeInUp"
+                                        data-delay-in="1.3">{{ $slider->slider_title }}</h1>
+                                    <p class="animated d-lg-block d-none" data-delay-in="1.4"
+                                        data-animation-in="fadeInUp">{{ $slider->slider_description }}</p>
+                                    <a href="{{ $slider->link }}" class="btn btn-solid animated" data-animation-in="fadeInUp"
+                                        data-delay-in="0.5">shop now</a>
+                                    @else
+                                        <h1 class="animated font-cormorant" data-animation-in="fadeInUp"
+                                        data-delay-in="1.3">{{ $slider->title_arabic }}</h1>
+                                    <p class="animated d-lg-block d-none" data-delay-in="1.4"
+                                        data-animation-in="fadeInUp">{{ $slider->slider_description_arabic }}</p>
+                                    <a href="{{ $slider->link }}" class="btn btn-solid animated" data-animation-in="fadeInUp"
+                                        data-delay-in="0.5">تسوق الآن</a>
+                                    @endif
+
                                 </div>
                             </div>
                         </div>
                     </div>
                 </div>
             </div>
-        </div></div></div><div class="slick-slide" data-slick-index="1" aria-hidden="true" style="width: 1343px; position: relative; left: -1343px; top: 0px; z-index: 998; opacity: 0; transition: opacity 800ms ease 0s;" tabindex="-1"><div><div style="width: 100%; display: inline-block;">
-            <div class="home text-center bg-size blur-up lazyloaded" style="background-image: url(&quot;../assets/images/books/home-slider/2.jpg&quot;); background-size: cover; background-position: center center; display: block;">
-                <img src="../assets/images/books/home-slider/2.jpg" alt="" class="bg-img blur-up lazyload" style="display: none;">
-                <div class="container">
-                    <div class="row">
-                        <div class="col">
-                            <div class="slider-contain">
-                                <div>
-                                    <h4 class="" data-animation-in="fadeInUp" style="opacity: 0;">welcome to book store</h4>
-                                    <h1 class="font-cormorant" data-animation-in="fadeInUp" data-delay-in="0.3" style="opacity: 0; animation-delay: 0.3s;">MUST READS</h1>
-                                    <a href="#" class="btn btn-solid" data-animation-in="fadeInUp" data-delay-in="0.5" tabindex="-1" style="opacity: 0; animation-delay: 0.5s;">shop now</a>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div></div></div></div></div><button class="slick-next slick-arrow" aria-label="Next" type="button" style="display: block;">Next</button></div>
+        </div>
+        @endforeach
+    </div>
 </section>
+
 
 <!-- Paragraph-->
 <div class="title1 section-t-space">
@@ -406,46 +363,6 @@
     </div>
 </section>
 <!-- Product slider end -->
-
-<section class="p-0">
-    <div class="slider-animate home-slider">
-        @foreach($sliders as $slider)
-        <div>
-            <div class="home">
-                <img src="{{ asset($slider->slider_image) }}" alt="" class="bg-img blur-up lazyload">
-                <div class="container">
-                    <div class="row">
-                        <div class="col">
-                            <div class="slider-contain product-detail">
-                                <div>
-                                    @if (app()->getLocale() == "en")
-                                        <h1 class="animated font-cormorant" data-animation-in="fadeInUp"
-                                        data-delay-in="1.3">{{ $slider->slider_title }}</h1>
-                                    <p class="animated d-lg-block d-none" data-delay-in="1.4"
-                                        data-animation-in="fadeInUp">{{ $slider->slider_description }}</p>
-                                    <a href="{{ $slider->link }}" class="btn btn-solid animated" data-animation-in="fadeInUp"
-                                        data-delay-in="0.5">shop now</a>
-                                    @else
-                                        <h1 class="animated font-cormorant" data-animation-in="fadeInUp"
-                                        data-delay-in="1.3">{{ $slider->title_arabic }}</h1>
-                                    <p class="animated d-lg-block d-none" data-delay-in="1.4"
-                                        data-animation-in="fadeInUp">{{ $slider->slider_description_arabic }}</p>
-                                    <a href="{{ $slider->link }}" class="btn btn-solid animated" data-animation-in="fadeInUp"
-                                        data-delay-in="0.5">تسوق الآن</a>
-                                    @endif
-
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-        @endforeach
-    </div>
-</section>
-
-
 
 @endsection
 

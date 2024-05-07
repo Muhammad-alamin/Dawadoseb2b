@@ -71,7 +71,7 @@
         border-bottom: none;
     }
 
-    </style>
+</style>
 
 <script>
     $(function(){
@@ -115,6 +115,58 @@
         .hidden-mobile {
             display: none; /* Hide the desktop navigation on mobile */
         }
+
+        /* Additional Styles */
+        .mobile-search {
+            display: none; /* Initially hide the mobile search bar */
+        }
+
+        @media only screen and (max-width: 768px) {
+            .mobile-search {
+                display: block; /* Display the mobile search bar when screen size is smaller */
+                background-color: white; /* Set background color to white */
+                margin-top: 10px; /* Add some margin from the top */
+                padding: 10px; /* Add padding for better spacing */
+                border-radius: 5px; /* Add border radius for a slightly rounded look */
+                box-shadow: 0px 0px 10px 0px rgba(0,0,0,0.1); /* Add box shadow for a subtle effect */
+            }
+
+            .mobile-search .input-group {
+                display: flex; /* Use flexbox to align items */
+
+            }
+
+            .mobile-search .form-control {
+                flex: 1; /* Allow the input field to grow and shrink */
+            }
+
+            .mobile-search .search-icon {
+                margin-left: 10px; /* Add margin between input and icon */
+                cursor: pointer;
+            }
+
+            .mobile-search .search-results {
+                margin-top: 10px; /* Add some space between search input and results */
+            }
+
+            /* Adjust the width of the select box */
+            #searchType {
+                width: 30%; /* Set the width as per your preference */
+                max-width: 100px; /* Set a maximum width if needed */
+                margin-right: 20px; /* Add some margin between the input and select box */
+            }
+            /* Adjust the width of the search input */
+            #search {
+                width: calc(70% - 40px); /* Set the width as per your preference */
+                max-width: calc(100% - 120px); /* Set a maximum width if needed */
+            }
+            /* Adjust the width of the search icon */
+            .search-icon {
+                width: 40px; /* Set the width as per your preference */
+                max-width: 50px; /* Set a maximum width if needed */
+            }
+        }
+
     </style>
 
     <!-- Mobile Navigation -->
@@ -409,6 +461,19 @@
                     </div>
                 </li> --}}
             </ul>
+        </div>
+        <!-- Mobile Search Bar -->
+        <div class="mobile-search">
+            <div class="form-group search-container">
+                <div class="input-group">
+                    <select id="searchType" class="form-control small-select">
+                        <option value="product">Product</option>
+                        <option value="vendor">Vendor</option>
+                    </select>
+                    <input type="text" name="search" class="form-control" id="mobile-search" placeholder="Search Product or Vendor">
+                </div>
+                <div class="search-results"></div>
+            </div>
         </div>
     </div>
     <div class="mobile-fix-option"></div>
@@ -782,23 +847,33 @@
                                 border-radius: 0 5px 5px 0;
                                 background-color: #f8f9fa;
                             }
+                            /* Mobile responsiveness */
+                            /* Mobile responsiveness */
+@media (max-width: 767px) {
+    /* Hide the search box container */
+    .hide-search {
+        display: none;
+    }
+}
+
                         </style>
-                        <form class="search-form">
-                            <div class="form-group search-container">
-                                <div class="input-group">
-                                    <select id="searchType" class="form-control small-select">
-                                        <option value="product">Product</option>
-                                        <option value="vendor">Vendor</option>
-                                    </select>
-                                    <input type="text" name="search" class="form-control" id="search" placeholder="Search Product or Vendor">
-                                    {{-- <div class="search-icon">
-                                        <i class="fas fa-search"></i>
-                                    </div> --}}
-                                </div>
-                                <div class="search-results"></div>
-                            </div>
-                        </form>
+                        <!-- Computer View Search Bar -->
+<div class="hide-search">
+    <form class="search-form">
+        <div class="form-group search-container">
+            <div class="input-group">
+                <select id="searchType" class="form-control small-select">
+                    <option value="product">Product</option>
+                    <option value="vendor">Vendor</option>
+                </select>
+                <input type="text" name="search" class="form-control" id="search" placeholder="Search Product or Vendor">
+            </div>
+            <div class="search-results"></div>
+        </div>
+    </form>
+</div>
                     </div>
+
                     <div class="menu-right pull-right">
                         <div>
                             <div class="icon-nav">
