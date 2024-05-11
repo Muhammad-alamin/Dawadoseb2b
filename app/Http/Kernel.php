@@ -71,5 +71,8 @@ class Kernel extends HttpKernel
         'vendor'=> \App\Http\Middleware\VendorMiddleware::class,
         'admin'=> \App\Http\Middleware\AdminMiddleware::class,
         'prevent-back-history' => \App\Http\Middleware\PreventBackHistory::class,
+        'redirect.to.login' => \App\Http\Middleware\RedirectToLogin::class,
+        'checkstatus' => \App\Http\Middleware\CheckUserStatus::class,
+
     ];
 }

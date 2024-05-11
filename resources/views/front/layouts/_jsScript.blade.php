@@ -275,7 +275,7 @@ $(".updateWishlist").click(function () {
     $(document).ready(function(){
         $('#mobile-search').on('keyup', function(){
             var query = $(this).val();
-            var searchType = $('#searchType').val();
+            var searchType = $('#searchTypeMobile').val();
             $.ajax({
                 url: "/autoSearch",
                 type: "GET",

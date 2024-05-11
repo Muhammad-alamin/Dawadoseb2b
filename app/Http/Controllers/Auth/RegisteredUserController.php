@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Auth;
 
 use App\Http\Controllers\Controller;
+use App\Mail\NewUserRegistered;
 use App\Models\User;
 use App\Providers\RouteServiceProvider;
 use Illuminate\Auth\Events\Registered;
@@ -10,6 +11,7 @@ use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Mail;
 use Illuminate\Validation\Rules;
 use Illuminate\View\View;
 
@@ -34,21 +36,42 @@ class RegisteredUserController extends Controller
             'name' => ['required', 'string', 'max:255'],
             'email' => ['required', 'string', 'email', 'max:255', 'unique:'.User::class],
             'password' => ['required', 'confirmed', Rules\Password::defaults()],
-            'g-recaptcha-response' => 'required|captcha',
+            // 'g-recaptcha-response' => 'required|captcha',
         ]);
 
-        $user = User::create([
-            'name' => $request->name,
-            'email' => $request->email,
-            'mobile' => $request->mobile,
-            'status' => 'Active',
-            'password' => Hash::make($request->password),
-        ]);
 
-        event(new Registered($user));
+        $user = new User();
 
-        Auth::login($user);
+        $user->name =  $request->name;
+        $user->company_name = $request->company_name;
+        $user->mobile = $request->phone;
+        $user->address = $request->address;
+        $user->number_of_branch = $request->number_of_branch;
+        $user->email = $request->email;
+        $user->status = 'Inactive';
+        $user->password = Hash::make($request->password);
 
-        return redirect()->route('home');
+        if ($request->hasFile('certificate')) {
+
+            $path = 'images/certificate';
+            $img = $request->file('certificate');
+            $file_name = rand(0000, 9999) . '-' . $img->getClientOriginalName();
+            $img->move($path, $file_name);
+
+            $user->cirtificate = $path . '/' . $file_name;
+        }
+
+
+        $user->save();
+
+        $admin = User::where('role_as','admin')->first();
+         // Send email notification to admin
+        Mail::to($admin->email)->send(new NewUserRegistered($user));
+
+        // event(new Registered($user));
+
+        // Auth::login($user);
+
+        return redirect()->route('login');
     }
 }

@@ -70,6 +70,18 @@
     </div>
 </div>
 <!-- breadcrumb End -->
+<br>
+@if (session('status'))
+<div class="container">
+    <div class="row">
+        <div class="alert alert-danger" role="alert">
+            {{ session('status') }}
+        </div>
+    </div>
+</div>
+@endif
+
+<!-- Your login form goes here -->
 
 
 <!-- section start -->
@@ -100,15 +112,23 @@
                             @enderror
                         </div>
                         <button type="submit" class="btn btn-solid">@lang('public.login')</button>
+                        <br>
+                        <br>
+                        <div class="form-row row mt-20">
+                            <div class="col-md-12">
+                                <span class="font-xs color-gray-500 font-large" style="font-size: 18px;">Rgister as a Drug Store?</span>
+                                <a class="font-xs color-brand-3 font-large" style="font-size: 18px;" href="{{ route('contact') }}">Click Here</a>
+                            </div>
+                        </div>
                     </form>
                 </div>
             </div>
             <div class="col-lg-6 right-login">
-                <h3>@lang('public.new_customer')</h3>
+                <h3>Register as a Pharmacist</h3>
                 <div class="theme-card authentication-right">
                     <h6 class="title-font">@lang('public.create_an_account')</h6>
                     <p>@lang('public.sign_up_free_account')</p>
-                    <a href="{{ route('register') }}" class="btn btn-solid">@lang('public.create_an_account')</a>
+                    <a href="{{ route('register') }}" class="btn btn-solid">Register an Account</a>
                 </div>
             </div>
         </div>

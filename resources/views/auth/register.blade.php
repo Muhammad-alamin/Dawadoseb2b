@@ -85,25 +85,51 @@
             <div class="col-lg-12">
                 <h3>@lang('public.create_account')</h3>
                 <div class="theme-card">
-                    <form method="post" action="{{ route('register') }}" class="theme-form">
+                    <form method="post" action="{{ route('register') }}" class="theme-form"  enctype="multipart/form-data">
                         @csrf
                         <div class="form-row row">
                             <div class="col-md-6">
-                                <label for="fname">@lang('public.first_name')</label>
-                                <input type="text" class="form-control" id="fname" name="name" placeholder="@lang('public.first_name')" required="">
-                                @error('name')
+                                <label for="fname">Comapny name</label>
+                                <input type="text" class="form-control" id="company_name" name="company_name" placeholder="company name" required="">
+                                @error('company_name')
                                 <i class="text-danger" style="color: red">{{ $message }}</i>
                                 @enderror
                             </div>
                             <div class="col-md-6">
-                                <label for="lname">@lang('public.last_name')</label>
-                                <input type="text" class="form-control" id="lname" placeholder="@lang('public.last_name')" required="">
+                                <label for="lname">Name</label>
+                                <input type="text" class="form-control" id="name" name="name" placeholder="name" required="">
                             </div>
                         </div>
                         <div class="form-row row">
                             <div class="col-md-6">
-                                <label for="email">@lang('public.email')</label>
-                                <input type="email" class="form-control" id="email" name="email" placeholder="@lang('public.email')" required="">
+                                <label for="fname">Phone number</label>
+                                <input type="text" class="form-control" id="phone" name="phone" placeholder="phone number" required="">
+                                @error('phone')
+                                <i class="text-danger" style="color: red">{{ $message }}</i>
+                                @enderror
+                            </div>
+                            <div class="col-md-6">
+                                <label for="address">Address</label>
+                                <input type="text" class="form-control" id="address" name="address" placeholder="Address" required="">
+                            </div>
+                        </div>
+                        <div class="form-row row">
+                            <div class="col-md-6">
+                                <label for="cirtificate">Registration certificate ( attachment)</label>
+                                <input type="file" class="form-control" id="certificate" name="certificate" placeholder="Registration certificate" required="">
+                                @error('certificate')
+                                <i class="text-danger" style="color: red">{{ $message }}</i>
+                                @enderror
+                            </div>
+                            <div class="col-md-6">
+                                <label for="lname">Number of Pharmacy branches</label>
+                                <input type="text" class="form-control" id="lname" name="number_of_branch" placeholder="Number of Pharmacy branches" required="">
+                            </div>
+                        </div>
+                        <div class="form-row row">
+                            <div class="col-md-6">
+                                <label for="email">Email</label>
+                                <input type="email" class="form-control" id="email" name="email" placeholder="email" required="">
                                 @error('email')
                                 <i class="text-danger" style="color: red">{{ $message }}</i>
                                 @enderror

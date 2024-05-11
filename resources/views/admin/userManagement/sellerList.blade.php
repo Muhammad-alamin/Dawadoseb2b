@@ -72,8 +72,9 @@
                                                                 <a href="#" class="dropdown-toggle btn btn-icon btn-trigger" data-toggle="dropdown"><em class="icon ni ni-more-h"></em></a>
                                                                 <div class="dropdown-menu dropdown-menu-right">
                                                                     <ul class="link-list-opt no-bdr">
-                                                                        <li><a target="_blank" href="{{ URL('/chatify/'.$seller->id)}}"><em class="icon ni ni-edit"></em><span>Contact Seller</span></a></li>
-                                                                        <li><a href="{{route('admin.delete.seller',encrypt($seller->id))}}"  onclick="return confirm('Are You Confirm to Delete?')"><em class="icon ni ni-trash"></em><span>Remove Seller</span></a></li>
+                                                                        <li><a href="{{route('admin.editSeller',encrypt($seller->id))}}"><em class="icon ni ni-edit"></em><span>Featured vendor</span></a></li>
+                                                                        <li><a target="_blank" href="{{ URL('/chatify/'.$seller->id)}}"><em class="icon ni ni-edit"></em><span>Contact vendor</span></a></li>
+                                                                        <li><a href="{{route('admin.delete.seller',encrypt($seller->id))}}"  onclick="return confirm('Are You Confirm to Delete?')"><em class="icon ni ni-trash"></em><span>Remove vendor</span></a></li>
                                                                     </ul>
                                                                 </div>
                                                             </div>

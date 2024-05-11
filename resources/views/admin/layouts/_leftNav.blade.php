@@ -104,10 +104,10 @@
                         </a>
                         <ul class="nk-menu-sub">
                             <li class="nk-menu-item">
-                                <a href="{{route('admin.customerList')}}" class="nk-menu-link "><span class="nk-menu-text">Manage Customer</span></a>
+                                <a href="{{route('admin.customerList')}}" class="nk-menu-link "><span class="nk-menu-text">Manage pharmacist</span></a>
                             </li>
                             <li class="nk-menu-item">
-                                <a href="{{route('admin.sellerList')}}" class="nk-menu-link"><span class="nk-menu-text ">Manage Seller</span></a>
+                                <a href="{{route('admin.sellerList')}}" class="nk-menu-link"><span class="nk-menu-text ">Manage Vendor</span></a>
                             </li>
                         </ul><!-- .nk-menu-sub -->
                     </li><!-- .nk-menu-item -->

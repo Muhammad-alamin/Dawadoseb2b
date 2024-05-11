@@ -48,7 +48,13 @@ use App\Http\Controllers\Seller\WithdrawController;
 |
 */
 
-Route::get('/', [HomeController::class,'index'])->name('home');
+use App\Http\Controllers\Auth\AuthenticatedSessionController;
+
+Route::middleware(['redirect.to.login','checkstatus'])->group(function () {
+    Route::get('/', [HomeController::class, 'index'])->name('home');
+    // other routes
+});
+// Route::get('/', [HomeController::class,'index'])->name('home');
 
 
 // Route::get('/', function () {
@@ -87,7 +93,7 @@ Route::post('seller/store',[RegisterSellerController::class,'store'])->name('sel
 
 
 //admin route
-Route::middleware(['auth', 'admin'])->group(function (){
+Route::middleware(['auth', 'admin', 'checkstatus'])->group(function (){
 
 
     //backup Controller
@@ -260,10 +266,16 @@ Route::middleware(['auth', 'admin'])->group(function (){
         //customer manage
         Route::get('admin/customer/list',[UserManageController::class,'customerList'])->name('admin.customerList');
         Route::get('admin/customer/delete/{id}',[UserManageController::class,'customerDelete'])->name('admin.delete.customer');
+        Route::get('admin/edit/customer/{id}',[UserManageController::class,'editCustomer'])->name('admin.editCustomer');
+        Route::put('admin/update/customer/{id}',[UserManageController::class,'updateCustomer'])->name('admin.updateCustomer');
+
 
     //seller manage
         Route::get('admin/seller/list',[UserManageController::class,'sellerList'])->name('admin.sellerList');
+        Route::get('admin/edit/seller/{id}',[UserManageController::class,'editSeller'])->name('admin.editSeller');
+        Route::put('admin/update/seller/{id}',[UserManageController::class,'updateSeller'])->name('admin.updateSeller');
         Route::get('admin/seller/delete/{id}',[UserManageController::class,'sellerDelete'])->name('admin.delete.seller');
+
     //Coupons Route
     Route::match(['get','post'],'/admin/add-coupon','Admin\CouponsController@addCoupon')->name('add-coupon');
     Route::match(['get','post'],'/admin/view-coupons','Admin\CouponsController@viewCoupons')->name('view-coupons');
@@ -355,7 +367,7 @@ Route::middleware(['auth', 'admin'])->group(function (){
 
 
 //Vendor route
-Route::middleware(['auth', 'vendor','prevent-back-history'])->group(function (){
+Route::middleware(['auth', 'vendor','prevent-back-history','checkstatus'])->group(function (){
 
     //Seller Message
     Route::get('customer-message','Vendor\CustomerMessageController@index')->name('vendor.customerMessage');
@@ -554,7 +566,7 @@ Route::get('/product_search',[HomeController::class,'product_search'])->name('fr
 
 
 //front customer account
-Route::middleware(['auth','prevent-back-history'])->group(function (){
+Route::middleware(['auth','prevent-back-history','checkstatus'])->group(function (){
 
     Route::get('front/order/request',[HomeController::class,'orderRequest'])->name('front.order.request');
     Route::get('/invoice/{id}', [HomeController::class, 'seeInvoice'])->name('front.request.order.invoice');

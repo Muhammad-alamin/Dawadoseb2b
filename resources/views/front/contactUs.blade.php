@@ -1,76 +1,66 @@
 @extends('front.layouts.master')
 @section('content')
-<main class="main">
-    <div class="section-box">
-      <div class="breadcrumbs-div mb-0">
-        <div class="container">
-          <ul class="breadcrumb">
-            <li><a class="font-xs color-gray-1000" href="{{ route('home') }}">Home</a></li>
-            <li><a class="font-xs color-gray-500" href="javascript:void(0)">Contact</a></li>
-          </ul>
-        </div>
-      </div>
-    </div>
-    <section class="section-box shop-template mt-0">
-        <div class="container" style="margin-top: 25px">
-          @if(Session::has('success'))
-          <div class="alert alert-success alert-block">
-          <strong>{{ session('success') }}</strong>
-              {{-- <button type="button" class="close" data-dismiss="alert" aria-label="Close">
-                          <span aria-hidden="true">&times;</span>
-                      </button> --}}
-                  </div>
-                  @endif
-                  @if(Session::has('error'))
-                      <div class="alert alert-danger alert-block">
-                          <button type="button" class="close" data-dismiss="alert" aria-label="Close">
-                              <span aria-hidden="true">&times;</span>
-                          </button>
-                          <strong>{{ session('error') }}</strong>
-                      </div>
-                  @endif
-        </div>
-      </section>
-    <section class="section-box shop-template mt-0">
-      <div class="container">
-        <div class="box-contact">
-          <div class="row">
-            <div class="col-lg-6">
-              <div class="contact-form">
-                <h3 class="color-brand-3 mt-60">Contact Us</h3>
-                <p class="font-sm color-gray-700 mb-30">Our team would love to hear from you!</p>
-                <div class="row">
-                    <form class="form contact-us-form" action="{{ route('contact.store') }}" method="post">
-                        @csrf
-                        <div class="form-group">
-                            <label for="username">Your Name</label>
-                            <input type="text" id="username" name="name"
-                                class="form-control">
-                        </div>
-                        <div class="form-group">
-                            <label for="email_1">Your Email</label>
-                            <input type="email" id="email_1" name="email"
-                                class="form-control">
-                        </div>
-                        <div class="form-group">
-                            <label for="message">Your Message</label>
-                            <textarea id="message" name="message" cols="30" rows="5"
-                                class="form-control"></textarea>
-                        </div>
-                        <div class="form-group mb-0">
-                            {!! NoCaptcha::renderJs() !!}
-                            {!! NoCaptcha::display() !!}
-                            @error('g-recaptcha-response')<i class="text-danger" style="color: red">{{$message}}</i>@enderror
-                        </div>
-                        <br>
-                        <button type="submit" class="btn btn-dark btn-rounded">Send Now</button>
-                    </form>
+  <!-- breadcrumb start -->
+  <div class="breadcrumb-section">
+    <div class="container">
+        <div class="row">
+            <div class="col-sm-6">
+                <div class="page-title">
+                    <h2>contact</h2>
                 </div>
-              </div>
             </div>
-          </div>
+            <div class="col-sm-6">
+                <nav aria-label="breadcrumb" class="theme-breadcrumb">
+                    <ol class="breadcrumb">
+                        <li class="breadcrumb-item"><a href="{{ route('home') }}">Home</a></li>
+                        <li class="breadcrumb-item active">contact</li>
+                    </ol>
+                </nav>
+            </div>
         </div>
-      </div>
-    </section>
-  </main>
+    </div>
+</div>
+<!-- breadcrumb End -->
+
+<br>
+@if (session('status'))
+<div class="container">
+    <div class="row">
+        <div class="alert alert-success" role="alert">
+            {{ session('status') }}
+        </div>
+    </div>
+</div>
+@endif
+
+<!-- section start -->
+<section class="contact-page section-b-space">
+    <div class="container">
+        <div class="row">
+            <div class="col-sm-12">
+                <form class="theme-form" method="POST" action="{{ route('contact.store') }}">
+                    @csrf
+                    <div class="form-row row">
+                        <div class="col-md-6">
+                            <label for="name">Name</label>
+                            <input type="text" class="form-control" id="name" name="name" placeholder="Enter Your name" required="">
+                        </div>
+                        <div class="col-md-6">
+                            <label for="email">Email</label>
+                            <input type="email" class="form-control" id="email" name="email" placeholder="Email" required="">
+                        </div>
+                        <div class="col-md-12">
+                            <label for="message">Write Your Message</label>
+                            <textarea class="form-control" placeholder="Write Your Message" name="message" id="exampleFormControlTextarea1" rows="6"></textarea>
+                        </div>
+                        <div class="col-md-12">
+                            <button class="btn btn-solid" type="submit">Send Your Message</button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</section>
+<!-- Section ends -->
 @endsection

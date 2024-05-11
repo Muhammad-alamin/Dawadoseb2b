@@ -150,10 +150,10 @@
             }
 
             /* Adjust the width of the select box */
-            #searchType {
+            #searchTypeMobile {
                 width: 30%; /* Set the width as per your preference */
                 max-width: 100px; /* Set a maximum width if needed */
-                margin-right: 20px; /* Add some margin between the input and select box */
+                
             }
             /* Adjust the width of the search input */
             #search {
@@ -466,7 +466,7 @@
         <div class="mobile-search">
             <div class="form-group search-container">
                 <div class="input-group">
-                    <select id="searchType" class="form-control small-select">
+                    <select id="searchTypeMobile" class="form-control small-select">
                         <option value="product">Product</option>
                         <option value="vendor">Vendor</option>
                     </select>
@@ -849,29 +849,29 @@
                             }
                             /* Mobile responsiveness */
                             /* Mobile responsiveness */
-@media (max-width: 767px) {
-    /* Hide the search box container */
-    .hide-search {
-        display: none;
-    }
-}
+                            @media (max-width: 767px) {
+                                /* Hide the search box container */
+                                .hide-search {
+                                    display: none;
+                                }
+                            }
 
                         </style>
                         <!-- Computer View Search Bar -->
-<div class="hide-search">
-    <form class="search-form">
-        <div class="form-group search-container">
-            <div class="input-group">
-                <select id="searchType" class="form-control small-select">
-                    <option value="product">Product</option>
-                    <option value="vendor">Vendor</option>
-                </select>
-                <input type="text" name="search" class="form-control" id="search" placeholder="Search Product or Vendor">
-            </div>
-            <div class="search-results"></div>
-        </div>
-    </form>
-</div>
+                        <div class="hide-search">
+                            <form class="search-form">
+                                <div class="form-group search-container">
+                                    <div class="input-group">
+                                        <select id="searchType" class="form-control small-select">
+                                            <option value="product">Product</option>
+                                            <option value="vendor">Vendor</option>
+                                        </select>
+                                        <input type="text" name="search" class="form-control" id="search" placeholder="Search Product or Vendor">
+                                    </div>
+                                    <div class="search-results"></div>
+                                </div>
+                            </form>
+                        </div>
                     </div>
 
                     <div class="menu-right pull-right">

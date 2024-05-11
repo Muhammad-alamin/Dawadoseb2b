@@ -18,8 +18,20 @@ class AuthenticatedSessionController extends Controller
      */
     public function create(): View
     {
-        Redirect::setIntendedUrl(url()->previous());
-        return view('auth.login');
+       // Check if the user is authenticated
+    if (Auth::check()) {
+        // If authenticated, check user's role
+        if (Auth::user()->role_as == 'admin') {
+            return redirect()->route('admin.dashboard');
+        } elseif (Auth::user()->role_as == 'vendor') {
+            return redirect()->route('seller.dashboard');
+        } else {
+            return redirect()->route('home');
+        }
+    }
+
+    // If not authenticated, show the login view
+    return view('auth.login');
     }
 
     /**
@@ -47,7 +59,7 @@ class AuthenticatedSessionController extends Controller
         // return redirect()->intended(RouteServiceProvider::HOME);
     }
 
-    
+
     /**
      * Destroy an authenticated session.
      */

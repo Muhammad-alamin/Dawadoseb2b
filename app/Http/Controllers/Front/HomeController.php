@@ -40,6 +40,8 @@ class HomeController extends Controller
         $data['categories'] = Category::all();
         $data['subCategories'] = ParentSubCategory::all();
         $data['sliders'] = Slider::all();
+        $data['vendors'] = User::where('role_as','vendor')->get();
+        $data['featured_vendors'] = User::where('role_as','vendor')->where('featured_vendor',1)->get();
 
         $selectedCountry = session()->get('selected_country'); // Get the selected country from the session
 
@@ -1009,9 +1011,9 @@ public function autocompleteSearch(Request $request)
 
     public function contactStore(Request $request){
 
-        $request->validate([
-            'g-recaptcha-response' => 'required|captcha',
-        ]);
+        // $request->validate([
+        //     'g-recaptcha-response' => 'required|captcha',
+        // ]);
 
         $message = $request->message;
         $contactCustomer = new ContactUs();
@@ -1020,9 +1022,9 @@ public function autocompleteSearch(Request $request)
         $contactCustomer->description = $request->message;
         $contactCustomer->save();
         Mail::to('kraftyeeecommerce@gmail.com')->send(new ReceiveContactInfo($message));
-        session()->flash('success', 'Message Send Successfully');
+        // session()->flash('success', 'Message Send Successfully');
         //  Toastr::success('Message sent successfully', 'Success', ["positionClass" => "toast-top-right"]);
-        return redirect()->back();
+        return redirect()->back()->with('status', 'Message Send Successfully.');
      }
 
      public function trackOrderView(){

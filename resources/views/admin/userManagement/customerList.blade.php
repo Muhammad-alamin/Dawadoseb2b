@@ -10,7 +10,7 @@
                         <div class="nk-block nk-block-lg">
                             <div class="nk-block-head">
                                 <div class="nk-block-head-content">
-                                    <h4 class="nk-block-title">Customer list</h4>
+                                    <h4 class="nk-block-title">Pharmacist list</h4>
                                 </div>
                             </div>
                             @if(Session::has('success'))
@@ -37,6 +37,8 @@
                                             <th class="nk-tb-col"><span class="sub-text">User name</span></th>
                                             <th class="nk-tb-col tb-col-mb"><span class="sub-text">User email</span></th>
                                             <th class="nk-tb-col tb-col-md"><span class="sub-text">Mobile</span></th>
+                                            <th class="nk-tb-col tb-col-md"><span class="sub-text">Number of Branches</span></th>
+                                            <th class="nk-tb-col tb-col-md"><span class="sub-text">Cirtificate</span></th>
                                             <th class="nk-tb-col tb-col-lg"><span class="sub-text">Status</span></th>
                                             <th class="nk-tb-col nk-tb-col-tools text-right">
                                             </th>
@@ -58,6 +60,12 @@
                                                 <td class="nk-tb-col tb-col-md">
                                                     <span>{{$customer->mobile}}</span>
                                                 </td>
+                                                <td class="nk-tb-col tb-col-md">
+                                                    <span>{{$customer->number_of_branch}}</span>
+                                                </td>
+                                                <td class="nk-tb-col tb-col-md">
+                                                    <span><a href="{{ asset($customer->cirtificate) }}">View File</a></span>
+                                                </td>
                                                 <td class="nk-tb-col tb-col-lg">
                                                     @if($customer->status == 'Active')
                                                         <span class="tb-status text-success">{{$customer->status}}</span>
@@ -72,8 +80,9 @@
                                                                 <a href="#" class="dropdown-toggle btn btn-icon btn-trigger" data-toggle="dropdown"><em class="icon ni ni-more-h"></em></a>
                                                                 <div class="dropdown-menu dropdown-menu-right">
                                                                     <ul class="link-list-opt no-bdr">
-                                                                        <li><a target="_blank" href="{{ URL('/chatify/'.$customer->id)}}"><em class="icon ni ni-edit"></em><span>Contact Customer</span></a></li>
-                                                                        <li><a href="{{route('admin.delete.customer',encrypt($customer->id))}}"  onclick="return confirm('Are You Confirm to Delete?')"><em class="icon ni ni-trash"></em><span>Remove Customer</span></a></li>
+                                                                        <li><a href="{{route('admin.editCustomer',encrypt($customer->id))}}"><em class="icon ni ni-edit"></em><span>Edit Pharmacist</span></a></li>
+                                                                        <li><a target="_blank" href="{{ URL('/chatify/'.$customer->id)}}"><em class="icon ni ni-edit"></em><span>Contact Pharmacist</span></a></li>
+                                                                        <li><a href="{{route('admin.delete.customer',encrypt($customer->id))}}"  onclick="return confirm('Are You Confirm to Delete?')"><em class="icon ni ni-trash"></em><span>Remove Pharmacist</span></a></li>
                                                                     </ul>
                                                                 </div>
                                                             </div>
