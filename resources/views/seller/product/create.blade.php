@@ -682,7 +682,7 @@
                                                     <div class="form-group">
                                                         <div class="form-check">
                                                             <input type="checkbox" name="best_selling" class="form-check-input" value="1" id="best_selling">
-                                                            <label  for="best_selling">Top selling product</label>
+                                                            <label  for="best_selling">@lang('public.top_selling_product')</label>
                                                             @error('best_selling')<i class="text-danger">{{$message}}</i>@enderror
                                                         </div>
                                                     </div>

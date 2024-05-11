@@ -153,7 +153,7 @@
             #searchTypeMobile {
                 width: 30%; /* Set the width as per your preference */
                 max-width: 100px; /* Set a maximum width if needed */
-                
+
             }
             /* Adjust the width of the search input */
             #search {
@@ -174,9 +174,9 @@
         <br>
         <div class="mobile-nav-menu">
             <ul>
-                <li style="margin-right: 10px;"><a href="{{ route('trackOrder') }}" style="color: #222">Track Order</a></li>
+                <li style="margin-right: 10px;"><a href="{{ route('trackOrder') }}" style="color: #222">@lang('public.track_order')</a></li>
                 <li style="margin-right: 10px;">
-                    <a href="#ex1" rel="modal:open" style="color: #222">Deliver To</a>
+                    <a href="#ex1" rel="modal:open" style="color: #222">@lang('public.deliver_to')</a>
                     <!-- Modal HTML embedded directly into document -->
                     <div id="ex1" class="modal" style="height: 400px;">
                         <!-- Modal content -->
@@ -467,10 +467,10 @@
             <div class="form-group search-container">
                 <div class="input-group">
                     <select id="searchTypeMobile" class="form-control small-select">
-                        <option value="product">Product</option>
-                        <option value="vendor">Vendor</option>
+                        <option value="product">@lang('public.product')</option>
+                        <option value="vendor">@lang('public.vendor')</option>
                     </select>
-                    <input type="text" name="search" class="form-control" id="mobile-search" placeholder="Search Product or Vendor">
+                    <input type="text" name="search" class="form-control" id="mobile-search" placeholder="@lang('public.search_product_or_vendor')">
                 </div>
                 <div class="search-results"></div>
             </div>
@@ -863,10 +863,10 @@
                                 <div class="form-group search-container">
                                     <div class="input-group">
                                         <select id="searchType" class="form-control small-select">
-                                            <option value="product">Product</option>
-                                            <option value="vendor">Vendor</option>
+                                            <option value="product">@lang('public.product')</option>
+                                            <option value="vendor">@lang('public.vendor')</option>
                                         </select>
-                                        <input type="text" name="search" class="form-control" id="search" placeholder="Search Product or Vendor">
+                                        <input type="text" name="search" class="form-control" id="search" placeholder="@lang('public.search_product_or_vendor')">
                                     </div>
                                     <div class="search-results"></div>
                                 </div>
@@ -932,7 +932,7 @@
                     <div class="category-menu d-none d-xl-block h-100">
                         <div id="toggle-sidebar" class="toggle-sidebar">
                             <i class="fa fa-bars sidebar-bar"></i>
-                            <h5 class="mb-0">shop by category</h5>
+                            <h5 class="mb-0">@lang('public.shop_by_category')</h5>
                         </div>
                     </div>
                     <div class="sidenav fixed-sidebar marketplace-sidebar svg-icon-menu">

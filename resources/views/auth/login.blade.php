@@ -116,25 +116,26 @@
                         <br>
                         <div class="form-row row mt-20">
                             <div class="col-md-12">
-                                <span class="font-xs color-gray-500 font-large" style="font-size: 18px;">Rgister as a Drug Store?</span>
-                                <a class="font-xs color-brand-3 font-large" style="font-size: 18px;" href="{{ route('contact') }}">Click Here</a>
+                                <span class="font-xs color-gray-500 font-large" style="font-size: 18px;">@lang('public.register_as_drug_store')</span>
+                                <a class="font-xs color-brand-3 font-large" style="font-size: 18px;" href="{{ route('contact') }}">@lang('public.click_here')</a>
                             </div>
                         </div>
                     </form>
                 </div>
             </div>
             <div class="col-lg-6 right-login">
-                <h3>Register as a Pharmacist</h3>
+                <h3>@lang('public.register_as_pharmacist')</h3>
                 <div class="theme-card authentication-right">
                     <h6 class="title-font">@lang('public.create_an_account')</h6>
                     <p>@lang('public.sign_up_free_account')</p>
-                    <a href="{{ route('register') }}" class="btn btn-solid">Register an Account</a>
+                    <a href="{{ route('register') }}" class="btn btn-solid">@lang('public.register_an_account')</a>
                 </div>
             </div>
         </div>
     </div>
 </section>
 <!-- Section ends -->
+
 
 @endsection
 

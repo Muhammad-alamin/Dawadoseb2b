@@ -954,7 +954,7 @@
                                                     <div class="form-group">
                                                         <div class="form-check">
                                                             <input type="checkbox" name="best_selling" class="form-check-input"  @if(old('best_selling_products',isset($product)?$product->best_selling_products:null)  == '1') checked @endif value="1" id="best_selling">
-                                                            <label  for="best_selling">Top selling product</label>
+                                                            <label  for="best_selling">@lang('public.top_selling_product')</label>
                                                             @error('best_selling')<i class="text-danger">{{$message}}</i>@enderror
                                                         </div>
                                                     </div>

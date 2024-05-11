@@ -46,7 +46,7 @@
 <!-- Paragraph-->
 <div class="title1 section-t-space">
     {{-- <h4>@lang('public.special_offer')</h4> --}}
-    <h2 class="title-inner1">All Vendors</h2>
+    <h2 class="title-inner1">@lang('public.all_vendor')</h2>
 </div>
 <div class="container">
     <div class="row">
@@ -72,7 +72,11 @@
                 <div class="img-sec">
                   <img src="{{ asset('images/logo/'. $vendor->logo) }}" class="img-fluid" alt="">
                 </div>
-                <h4>{{ $vendor->name }}</h4>
+                @if (app()->getLocale() == 'arab')
+                <h4>{{$vendor->company_name_arabic}}</h4>
+                @else
+                <h4>{{$vendor->name}}</h4>
+                @endif
               </div>
             </a>
           </div>
@@ -86,7 +90,7 @@
 
  <!-- Paragraph-->
  <div class="title1 section-t-space">
-    <h2 class="title-inner1">Featured Vendors</h2>
+    <h2 class="title-inner1">@lang('public.featured_vendor')</h2>
 </div>
 <div class="container">
     <div class="row">
@@ -111,7 +115,11 @@
                 <div class="img-sec">
                   <img src="{{ asset('images/logo/'. $vendor->logo) }}" class="img-fluid" alt="">
                 </div>
-                <h4>{{ $vendor->name }}</h4>
+                @if (app()->getLocale() == 'arab')
+                <h4>{{$vendor->company_name_arabic}}</h4>
+                @else
+                <h4>{{$vendor->name}}</h4>
+                @endif
               </div>
             </a>
           </div>
@@ -125,7 +133,7 @@
  <!-- Paragraph-->
  <div class="title1 section-t-space">
     {{-- <h4>@lang('public.special_offer')</h4> --}}
-    <h2 class="title-inner1">Featured Product</h2>
+    <h2 class="title-inner1">@lang('public.featured_products')</h2>
 </div>
 <div class="container">
     <div class="row">
@@ -233,7 +241,7 @@
  <!-- Paragraph-->
  <div class="title1 section-t-space">
     {{-- <h4>@lang('public.special_offer')</h4> --}}
-    <h2 class="title-inner1">Top Selling Product</h2>
+    <h2 class="title-inner1">@lang('public.top_selling_product')</h2>
 </div>
 <div class="container">
     <div class="row">

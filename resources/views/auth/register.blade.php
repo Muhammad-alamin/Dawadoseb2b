@@ -85,58 +85,58 @@
             <div class="col-lg-12">
                 <h3>@lang('public.create_account')</h3>
                 <div class="theme-card">
-                    <form method="post" action="{{ route('register') }}" class="theme-form"  enctype="multipart/form-data">
+                    <form method="post" action="{{ route('register') }}" class="theme-form" enctype="multipart/form-data">
                         @csrf
                         <div class="form-row row">
                             <div class="col-md-6">
-                                <label for="fname">Comapny name</label>
-                                <input type="text" class="form-control" id="company_name" name="company_name" placeholder="company name" required="">
+                                <label for="fname">@lang('public.company_name')</label>
+                                <input type="text" class="form-control" id="company_name" name="company_name" placeholder="@lang('public.company_name_placeholder')" required="">
                                 @error('company_name')
                                 <i class="text-danger" style="color: red">{{ $message }}</i>
                                 @enderror
                             </div>
                             <div class="col-md-6">
-                                <label for="lname">Name</label>
-                                <input type="text" class="form-control" id="name" name="name" placeholder="name" required="">
+                                <label for="lname">@lang('public.name')</label>
+                                <input type="text" class="form-control" id="name" name="name" placeholder="@lang('public.name_placeholder')" required="">
                             </div>
                         </div>
                         <div class="form-row row">
                             <div class="col-md-6">
-                                <label for="fname">Phone number</label>
-                                <input type="text" class="form-control" id="phone" name="phone" placeholder="phone number" required="">
+                                <label for="fname">@lang('public.phone_number')</label>
+                                <input type="text" class="form-control" id="phone" name="phone" placeholder="@lang('public.phone_number_placeholder')" required="">
                                 @error('phone')
                                 <i class="text-danger" style="color: red">{{ $message }}</i>
                                 @enderror
                             </div>
                             <div class="col-md-6">
-                                <label for="address">Address</label>
-                                <input type="text" class="form-control" id="address" name="address" placeholder="Address" required="">
+                                <label for="address">@lang('public.address')</label>
+                                <input type="text" class="form-control" id="address" name="address" placeholder="@lang('public.address_placeholder')" required="">
                             </div>
                         </div>
                         <div class="form-row row">
                             <div class="col-md-6">
-                                <label for="cirtificate">Registration certificate ( attachment)</label>
-                                <input type="file" class="form-control" id="certificate" name="certificate" placeholder="Registration certificate" required="">
+                                <label for="cirtificate">@lang('public.registration_certificate')</label>
+                                <input type="file" class="form-control" id="certificate" name="certificate" required="">
                                 @error('certificate')
                                 <i class="text-danger" style="color: red">{{ $message }}</i>
                                 @enderror
                             </div>
                             <div class="col-md-6">
-                                <label for="lname">Number of Pharmacy branches</label>
-                                <input type="text" class="form-control" id="lname" name="number_of_branch" placeholder="Number of Pharmacy branches" required="">
+                                <label for="lname">@lang('public.number_of_pharmacy_branches')</label>
+                                <input type="text" class="form-control" id="lname" name="number_of_branch" placeholder="@lang('public.number_of_pharmacy_branches_placeholder')" required="">
                             </div>
                         </div>
                         <div class="form-row row">
                             <div class="col-md-6">
-                                <label for="email">Email</label>
-                                <input type="email" class="form-control" id="email" name="email" placeholder="email" required="">
+                                <label for="email">@lang('public.email')</label>
+                                <input type="email" class="form-control" id="email" name="email" placeholder="@lang('public.email_placeholder')" required="">
                                 @error('email')
                                 <i class="text-danger" style="color: red">{{ $message }}</i>
                                 @enderror
                             </div>
                             <div class="col-md-6">
                                 <label for="password">@lang('public.password')</label>
-                                <input type="password" class="form-control" id="password" name="password" placeholder="@lang('public.enter_your_password')" required="">
+                                <input type="password" class="form-control" id="password" name="password" placeholder="@lang('public.password_placeholder')" required="">
                                 @error('password')
                                 <i class="text-danger" style="color: red">{{ $message }}</i>
                                 @enderror
@@ -145,7 +145,7 @@
                         <div class="form-row row">
                             <div class="col-md-6">
                                 <label for="password_confirmation">@lang('public.re_enter_password')</label>
-                                <input type="password" class="form-control" id="password_confirmation" name="password_confirmation" placeholder="@lang('public.re_enter_password')" required="">
+                                <input type="password" class="form-control" id="password_confirmation" name="password_confirmation" placeholder="@lang('public.re_enter_password_placeholder')" required="">
                             </div>
                         </div>
                         <div class="form-row row">
@@ -159,8 +159,6 @@
                         </div>
                         <div class="form-row row">
                             <div class="col-md-12">
-                                {{-- {!! NoCaptcha::renderJs() !!}
-                                {!! NoCaptcha::display() !!} --}}
                                 @error('g-recaptcha-response')
                                 <i class="text-danger" style="color: red">{{ $message }}</i>
                                 @enderror
@@ -185,6 +183,7 @@
         </div>
     </div>
 </section>
+
 <!-- Section ends -->
 
 @endsection
