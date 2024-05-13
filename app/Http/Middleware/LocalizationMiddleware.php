@@ -30,7 +30,7 @@ class LocalizationMiddleware
         }
         else{
 
-            App::setLocale('arab'); // Set the locale statically to Arabic
+            App::setLocale('en'); // Set the locale statically to Arabic
             return $next($request);
 
         }

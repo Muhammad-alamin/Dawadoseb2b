@@ -2,35 +2,35 @@
 
 namespace App\Http\Controllers\Front;
 
-use App\Http\Controllers\Controller;
-use App\Mail\OrderNotification;
-use App\Mail\OrderNotificationVendor;
-use App\Mail\ReceiveContactInfo;
-use App\Mail\RfqSellerNotification;
-use App\Models\Attributes;
-use App\Models\BidRfq;
-use App\Models\BrandCommission;
-use App\Models\Category;
-use App\Models\ContactUs;
-use App\Models\FooterContent;
-use App\Models\Order;
-use App\Models\OrderRequest;
-use App\Models\ParentSubCategory;
-use App\Models\Product;
+use Stripe\Stripe;
 use App\Models\Rfq;
-use App\Models\Slider;
-use App\Models\TradeAssuranceContent;
 use App\Models\User;
-use App\Models\VendoRating;
-use App\Models\VendorProfit;
+use App\Models\Order;
+use App\Models\BidRfq;
+use App\Models\Slider;
+use App\Models\Product;
+use App\Models\Category;
 use App\Models\Wishlist;
-use Brian2694\Toastr\Facades\Toastr;
+use App\Models\ContactUs;
+use App\Models\Attributes;
+use App\Models\VendoRating;
+use App\Models\OrderRequest;
+use App\Models\VendorProfit;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Auth;
+use App\Models\FooterContent;
+use App\Mail\OrderNotification;
+use App\Models\BrandCommission;
+use App\Mail\ReceiveContactInfo;
+use App\Models\ParentSubCategory;
 use Illuminate\Support\Facades\DB;
+use App\Mail\RfqSellerNotification;
+use App\Http\Controllers\Controller;
+use Brian2694\Toastr\Facades\Toastr;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Mail;
-use Stripe\Stripe;
+use App\Mail\OrderNotificationVendor;
+use App\Models\TradeAssuranceContent;
 use Illuminate\Support\Facades\Session;
 
 
@@ -563,9 +563,9 @@ public function autocompleteSearch(Request $request)
     }
 
     public function payNow($id){
-        $d_id = decrypt($id);
+        // $d_id = decrypt($id);
 
-        $orderRequest = OrderRequest::with('products')->find($d_id);
+        $orderRequest = OrderRequest::with('products')->find($id);
         $vendorPercentage = BrandCommission::where('vendor_id', $orderRequest->vendor_id)->first();
         $jsonString = $orderRequest->total_product_quantity;
         $quantityArray = json_decode($jsonString, true);
@@ -575,7 +575,7 @@ public function autocompleteSearch(Request $request)
 
         $order = new Order();
         $order->order_id = 'O-' . time();
-        $order->order_request_id = $d_id;
+        $order->order_request_id = $id;
         $order->category_id = $orderRequest->category_id;
         $order->sub_category_id = $orderRequest->sub_category_id; // Assuming the sub_category_id is available in $orderRequest
         $order->product_id = $orderRequest->product_id; // Assuming the product_id is available in $orderRequest

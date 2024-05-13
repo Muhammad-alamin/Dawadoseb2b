@@ -179,8 +179,8 @@ class OrderController extends Controller
                     $user = User::where('id',$orderRequest->vendor_id)->first();
                     // Send an email notification to the vendor
                     Mail::to($user->email)->send(new VendorOrderRequestNotification($orderRequest));
-                    return redirect()->route('home');
-                }
+                    // Return the order request ID in the response
+                    return response()->json(['success' => 'Order request submitted successfully', 'orderRequestId' => $orderRequest->id]);                }
 
         }
         else{
@@ -188,6 +188,9 @@ class OrderController extends Controller
         }
 
     }
+
+    //direct payment function
+
 
 
 }

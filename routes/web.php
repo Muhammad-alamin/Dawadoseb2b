@@ -510,6 +510,10 @@ Route::middleware(['auth', 'vendor','prevent-back-history','checkstatus'])->grou
 Route::get('front/product/details/{id}',[ProductController::class,'details'])->name('front.product.details');
 Route::post('/update-quantity', [ProductController::class, 'updateQuantity'])->name('update.quantity');
 Route::post('/request-order', [OrderController::class, 'requestOrder'])->name('request.order')->middleware('web');
+
+//directPayment
+
+
 Route::get('shop',[HomeController::class,'fetch_all_product'])->name('front.shop');
 // web.php
 Route::get('/filter-products',[HomeController::class,'filterProducts']);

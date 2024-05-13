@@ -17,7 +17,7 @@ class CheckUserStatus
     public function handle(Request $request, Closure $next)
     {
         if (Auth::check() && Auth::user()->status !== 'Active') {
-            Auth::logout();
+            // Auth::logout();
             return redirect()->route('login')->with('status', 'Your account is inactive. Please contact the administrator.');
         }
 
