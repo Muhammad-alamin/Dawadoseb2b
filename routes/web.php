@@ -511,7 +511,8 @@ Route::get('front/product/details/{id}',[ProductController::class,'details'])->n
 Route::post('/update-quantity', [ProductController::class, 'updateQuantity'])->name('update.quantity');
 Route::post('/request-order', [OrderController::class, 'requestOrder'])->name('request.order')->middleware('web');
 
-//directPayment
+//add-to-cart
+Route::post('/add-to-cart', [OrderController::class, 'addToCart'])->name('add-to-cart')->middleware('web');
 
 
 Route::get('shop',[HomeController::class,'fetch_all_product'])->name('front.shop');
