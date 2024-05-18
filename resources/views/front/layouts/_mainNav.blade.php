@@ -879,13 +879,17 @@
                             <div class="icon-nav">
                                 <ul>
                                     @if (request()->routeIs('home'))
-                                    <li class="onhover-div mobile-cart">
+                                    <li class="onhover-div mobile-search">
                                         <div><img src=""
                                                 class="img-fluid blur-up lazyload" alt=""><a href="{{ Url('/chatify') }}"><i class="fa-regular fa-message"></i></a></div>
                                     </li>
+                                    <li class="onhover-div mobile-cart">
+                                        <a href="{{ route('Cart') }}"><div><img src="{{ asset('front/assets/images/icon/cart.png') }}" class="img-fluid blur-up lazyloaded" alt=""> <i class="ti-shopping-cart"></i></div></a>
+                                        <span class="cart_qty_cls">{{ cartCount() }}</span>
+                                    </li>
                                     @else
-                                    <li class="onhover-div mobile-search">
-                                        <div><img src="{{ asset('front/assets/images/icon/search.png') }}" onclick="openSearch()"
+                                    <li class="onhover-div mobile-setting">
+                                        <div><img src="{{ asset('front/assets/images/icon/magnifying-glass.png') }}" onclick="openSearch()"
                                                 class="img-fluid blur-up lazyload" alt="">
                                                 <i class="ti-search" onclick="openSearch()"></i>
                                         </div>
@@ -912,9 +916,13 @@
                                             </div>
                                         </div>
                                     </li>
-                                    <li class="onhover-div mobile-cart">
+                                    <li class="onhover-div mobile-search">
                                         <div><img src=""
                                                 class="img-fluid blur-up lazyload" alt=""><a href="{{ Url('/chatify') }}"><i class="fa-regular fa-message"></i></a></div>
+                                    </li>
+                                    <li class="onhover-div mobile-cart">
+                                        <a href="{{ route('Cart') }}"><div><img src="{{ asset('front/assets/images/icon/cart.png') }}" class="img-fluid blur-up lazyloaded" alt=""></div></a>
+                                        <span class="cart_qty_cls">{{ cartCount() }}</span>
                                     </li>
                                     @endif
                                 </ul>

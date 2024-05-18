@@ -30,6 +30,7 @@ use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Mail;
 use App\Mail\OrderNotificationVendor;
+use App\Models\Cart;
 use App\Models\TradeAssuranceContent;
 use Illuminate\Support\Facades\Session;
 
@@ -562,6 +563,103 @@ public function autocompleteSearch(Request $request)
         return view('front.customer.invoicePrint',$data);
     }
 
+    public function cartPayment(Request $request){
+        // $d_id = decrypt($id);
+
+        $session_id = Session::get('session_id');
+
+        $catProducts = Cart::with('products')->where(['session_id' =>$session_id])->get();
+        $sumTotalAmount = $catProducts->sum('total_product_price');
+
+        foreach($catProducts as $catProducts){
+
+            $vendorPercentage = BrandCommission::where('vendor_id', $catProducts->vendor_id)->first();
+
+
+            $order = new Order();
+            $order->order_id = 'O-' . time();
+            $order->category_id = $catProducts->category_id;
+            $order->sub_category_id = $catProducts->sub_category_id; // Assuming the sub_category_id is available in $orderRequest
+            $order->product_id = $catProducts->product_id; // Assuming the product_id is available in $orderRequest
+            $order->vendor_id = $catProducts->vendor_id; // Assuming the vendor_id is available in $orderRequest
+            $order->customer_id = $catProducts->customer_id; // Assuming the customer_id is available in $orderRequest
+            $order->attribute_id = $catProducts->attribute_id; // Assuming the attribute_id is available in $orderRequest
+            $order->price_range_id = $catProducts->price_range_id; // Assuming the price_range_id is available in $orderRequest
+            $order->product_name = $catProducts->product_name; // Assuming the product_name is available in $orderRequest
+            $order->pro_code = $catProducts->pro_code; // Assuming the pro_code is available in $orderRequest
+            $order->pro_sku = $catProducts->pro_sku; // Assuming the pro_sku is available in $orderRequest
+            $order->shipping_country = $catProducts->shipping_country; // Assuming the shipping_country is available in $orderRequest
+            $order->shipping_negotiate_amount = $catProducts->shipping_negotiate_amount; // Assuming the shipping_negotiate_amount is available in $orderRequest
+            $order->total_product_quantity = $catProducts->total_product_quantity; // Assuming the total_product_quantity is available in $orderRequest
+            $order->each_product_price = $catProducts->each_product_price; // Assuming the each_product_price is available in $orderRequest
+            $order->total_product_price = $catProducts->total_product_price + $order->shipping_negotiate_amount; // Assuming the total_product_price is available in $orderRequest
+            if(isset($vendorPercentage)){
+                $order->bran_commission_percentage = $vendorPercentage->percentage;
+                $order->vendor_profit = $catProducts->total_product_price * $vendorPercentage->percentage/100;
+
+            }
+            else{
+                $order->bran_commission_percentage = 0;
+                $order->vendor_profit = 0;
+
+            }
+            $order->status = 'pending'; // You may set the status to the desired default value
+            $order->save();
+
+        }
+
+        // Set your Stripe API key
+        Stripe::setApiKey(config('services.stripe.secret'));
+
+            $encryptedOrderId = encrypt($order->id); // Encrypt the order ID
+            // Calculate the total amount after applying the coupon
+            $totalAmountAfterCoupon = $sumTotalAmount;
+            // ...
+
+            // Create a new Stripe Checkout Session
+            $session = \Stripe\Checkout\Session::create([
+                'shipping_address_collection' => ['allowed_countries' => ['US', 'CA']],
+                // 'shipping_options' => [
+                //     [
+                //         'shipping_rate_data' => [
+                //             'type' => 'fixed_amount',
+                //             'fixed_amount' => ['amount' => $data['ajax_delivery_charge'] * 100, 'currency' => 'usd'],
+                //             'display_name' => 'Cost of shipping',
+                //         ],
+                //     ],
+                // ],
+                'metadata' => ['order_id' => $order->order_id],
+                'line_items' => [
+                    [
+                        'price_data' => [
+                            'currency' => 'usd',
+                            'product_data' => ['name' => 'Your Product Amount'],
+                            'unit_amount' => $totalAmountAfterCoupon * 100, // Amount after applying the coupon
+                        ],
+                        'quantity' => 1, // Adjust the quantity if necessary
+                    ],
+                ],
+
+                'metadata' => [
+                    'order_id' =>  $order->order_id,
+
+                ],
+
+                'payment_intent_data' => [
+                    'metadata' => [
+                        'order_id' =>  $order->order_id,
+                    ]
+                ],
+
+                'mode' => 'payment',
+                'success_url' => route('success',['order' => $encryptedOrderId]),
+                'cancel_url' => route('cancel'),
+            ]);
+
+        // Redirect the user to the Stripe Checkout page
+        return redirect()->away($session->url);
+    }
+
     public function payNow($id){
         // $d_id = decrypt($id);
 
@@ -773,6 +871,7 @@ public function autocompleteSearch(Request $request)
             Session::put('grand_total',$order['total_product_price']);
             Session::put('payment_method','Card');
 
+
             // Get the customer and vendor details
             $customer = User::find($order->customer_id);
             $vendor = User::find($order->vendor_id);
@@ -782,7 +881,8 @@ public function autocompleteSearch(Request $request)
 
             // Send email to the vendor/seller
             Mail::to($vendor->email)->send(new OrderNotificationVendor($order));
-
+            
+            Session::forget('session_id');
             // Return the success view
             return view('front.success');
         } else {

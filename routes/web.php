@@ -49,6 +49,7 @@ use App\Http\Controllers\Seller\WithdrawController;
 */
 
 use App\Http\Controllers\Auth\AuthenticatedSessionController;
+use App\Http\Controllers\Front\CartController;
 
 Route::middleware(['redirect.to.login','checkstatus'])->group(function () {
     Route::get('/', [HomeController::class, 'index'])->name('home');
@@ -513,6 +514,13 @@ Route::post('/request-order', [OrderController::class, 'requestOrder'])->name('r
 
 //add-to-cart
 Route::post('/add-to-cart', [OrderController::class, 'addToCart'])->name('add-to-cart')->middleware('web');
+Route::match(['get','post'], '/cart', [CartController::class, 'cart'])->name('Cart');
+Route::delete('/cart/{id}', [CartController::class, 'delete'])->name('cart.delete');
+
+
+//cartPayment
+Route::get('cart/payment',[HomeController::class,'cartPayment'])->name('cartPayment');
+
 
 
 Route::get('shop',[HomeController::class,'fetch_all_product'])->name('front.shop');

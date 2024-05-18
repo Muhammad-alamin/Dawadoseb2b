@@ -544,9 +544,9 @@
                             <div class="buy-product mt-25">
                                 <div class="box-quantity">
                                     <div class="button-buy">
-                                        <a class="btn btn-solid hover-solid btn-animation btn-request" style="margin-right: 10px; padding: 8px">@lang('public.request_an_order')</a>
-                                        <a class="btn btn-solid hover-solid btn-animation btn-order-pay" onclick="submitForm(event)" style="margin-right: 10px; padding: 8px">Order & Pay</a>
-                                        <a class="btn btn-solid hover-solid btn-animation btn-order-pay" onclick="submitForm(event)" style="margin-right: 10px; padding: 8px"><i class="fa fa-shopping-cart me-1" aria-hidden="true"></i></a>
+                                        <a class="btn btn-solid hover-solid btn-animation btn-request" onclick="toggleShippingBox()" style="margin-right: 10px; padding: 8px">@lang('public.request_an_order')</a>
+    <a class="btn btn-solid hover-solid btn-animation btn-order-pay" onclick="submitForm(event, 'orderPay')" style="margin-right: 10px; padding: 8px">Order & Pay</a>
+    <a class="btn btn-solid hover-solid btn-animation" onclick="submitForm(event, 'addToCart')" style="margin-right: 10px; padding: 8px"><i class="fa fa-shopping-cart me-1" aria-hidden="true"></i></a>
                                         @if(\Illuminate\Support\Facades\Auth::check())
                                         @php($countWishlist = \App\Models\Wishlist::where(['user_id' => auth()->user()->id, 'w_product_id' => $product->id ])->count())
                                         <a href="javascript:void(0)" data-pro_id="{{$product->id}}"  class="btn btn-outline-dark updateWishlist"><i class="@if($countWishlist > 0) fa-solid fa-heart @else fa-regular fa-heart @endif" aria-hidden="true"></i></a>
