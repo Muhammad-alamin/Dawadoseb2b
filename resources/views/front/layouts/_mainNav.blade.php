@@ -174,6 +174,13 @@
         <br>
         <div class="mobile-nav-menu">
             <ul>
+                <style>
+                    /* Ensure the modal has a higher z-index */
+                    .blocker {
+                        z-index: 10 !important; /* Example z-index value */
+                    }
+                </style>
+
                 <li style="margin-right: 10px;"><a href="{{ route('trackOrder') }}" style="color: #222">@lang('public.track_order')</a></li>
                 <li style="margin-right: 10px;">
                     <a href="#ex1" rel="modal:open" style="color: #222">@lang('public.deliver_to')</a>
@@ -493,6 +500,7 @@
                         </ul>
                     </div>
                 </div>
+
                 <!-- Modal HTML embedded directly into document -->
                 <div id="ex1" class="modal" style="height: 400px;">
                     <div class="modal-dialog modal-sm">
@@ -858,7 +866,7 @@
 
                         </style>
                         <!-- Computer View Search Bar -->
-                        <div class="hide-search">
+                        <div class="hide-search search-bar">
                             <form class="search-form">
                                 <div class="form-group search-container">
                                     <div class="input-group">
@@ -884,7 +892,7 @@
                                                 class="img-fluid blur-up lazyload" alt=""><a href="{{ Url('/chatify') }}"><i class="fa-regular fa-message"></i></a></div>
                                     </li>
                                     <li class="onhover-div mobile-cart">
-                                        <a href="{{ route('Cart') }}"><div><img src="{{ asset('front/assets/images/icon/cart.png') }}" class="img-fluid blur-up lazyloaded" alt=""> <i class="ti-shopping-cart"></i></div></a>
+                                        <a href="{{ route('Cart') }}"><div><img src="{{ asset('front/assets/images/icon/cart.png') }}" class="img-fluid blur-up lazyloaded" alt=""></div></a>
                                         <span class="cart_qty_cls">{{ cartCount() }}</span>
                                     </li>
                                     @else

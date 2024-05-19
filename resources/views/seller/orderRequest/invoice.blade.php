@@ -1,7 +1,8 @@
 @extends('seller.layouts.master')
 
 @section('content')
-
+<br>
+<br>
 <!-- content @s -->
 <div class="nk-content ">
     <div class="container-fluid">

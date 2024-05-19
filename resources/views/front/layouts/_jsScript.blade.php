@@ -41,6 +41,40 @@
 <!-- required js for animation -->
 <script src="{{ asset('front/assets/js/slick-animation.min.js')}}"></script>
 
+{{-- <script>
+    $(document).ready(function() {
+        // Function to show the search bar and logo
+        function showSearchBarAndLogo() {
+            $('.search-bar, .brand-logo').show();
+        }
+
+        // When the modal opens
+        $('a[rel="modal:open"]').on('click', function(event) {
+            event.preventDefault();
+            // Hide the search bar and logo
+            $('.search-bar, .brand-logo').hide();
+            $('#ex1').modal({
+                fadeDuration: 250,
+            });
+        });
+
+        // When the modal is closed
+        $('#ex1').on($.modal.CLOSE, function(event, modal) {
+            // Show the search bar and logo when the modal is closed
+            showSearchBarAndLogo();
+        });
+
+        // Click event for the close button inside the modal
+        $('#close-btn').on('click', function() {
+            $('#ex1').modal('close');
+        });
+    });
+</script> --}}
+
+
+
+
+
 
 <!-- add .slickAnimation -->
 <script>
@@ -591,6 +625,7 @@ $(document).ready(function() {
                         toastr.error(response.error, { "positionClass": "toast-top-right" });
                     } else {
                         toastr.success(response.success, 'Your Order add to the cart', { "positionClass": "toast-top-right" });
+                        updateCartCount(); // Update the cart count
                     }
                 } else {
                     window.location.href = '/';
@@ -618,6 +653,19 @@ $(document).ready(function() {
         });
     }
 
+    function updateCartCount() {
+        $.ajax({
+            type: "GET",
+            url: '/cart-count',
+            success: function (response) {
+                $('.cart_qty_cls').text(response.count);
+            },
+            error: function () {
+                toastr.error('Failed to update cart count.', 'Error', { "positionClass": "toast-top-right" });
+            }
+        });
+    }
+
     $(document).ready(function() {
         $('#product_search').keypress(function(e) {
             if (e.which === 13) { // 13 is the key code for Enter
@@ -627,6 +675,7 @@ $(document).ready(function() {
         });
     });
 </script>
+
 
 
 

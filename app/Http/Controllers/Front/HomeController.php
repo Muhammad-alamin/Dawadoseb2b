@@ -564,101 +564,80 @@ public function autocompleteSearch(Request $request)
     }
 
     public function cartPayment(Request $request){
-        // $d_id = decrypt($id);
-
         $session_id = Session::get('session_id');
-
-        $catProducts = Cart::with('products')->where(['session_id' =>$session_id])->get();
+        $catProducts = Cart::with('products')->where(['session_id' => $session_id])->get();
         $sumTotalAmount = $catProducts->sum('total_product_price');
 
-        foreach($catProducts as $catProducts){
+        $orderIds = []; // Array to store order IDs
 
-            $vendorPercentage = BrandCommission::where('vendor_id', $catProducts->vendor_id)->first();
-
+        foreach($catProducts as $catProduct){
+            $vendorPercentage = BrandCommission::where('vendor_id', $catProduct->vendor_id)->first();
 
             $order = new Order();
             $order->order_id = 'O-' . time();
-            $order->category_id = $catProducts->category_id;
-            $order->sub_category_id = $catProducts->sub_category_id; // Assuming the sub_category_id is available in $orderRequest
-            $order->product_id = $catProducts->product_id; // Assuming the product_id is available in $orderRequest
-            $order->vendor_id = $catProducts->vendor_id; // Assuming the vendor_id is available in $orderRequest
-            $order->customer_id = $catProducts->customer_id; // Assuming the customer_id is available in $orderRequest
-            $order->attribute_id = $catProducts->attribute_id; // Assuming the attribute_id is available in $orderRequest
-            $order->price_range_id = $catProducts->price_range_id; // Assuming the price_range_id is available in $orderRequest
-            $order->product_name = $catProducts->product_name; // Assuming the product_name is available in $orderRequest
-            $order->pro_code = $catProducts->pro_code; // Assuming the pro_code is available in $orderRequest
-            $order->pro_sku = $catProducts->pro_sku; // Assuming the pro_sku is available in $orderRequest
-            $order->shipping_country = $catProducts->shipping_country; // Assuming the shipping_country is available in $orderRequest
-            $order->shipping_negotiate_amount = $catProducts->shipping_negotiate_amount; // Assuming the shipping_negotiate_amount is available in $orderRequest
-            $order->total_product_quantity = $catProducts->total_product_quantity; // Assuming the total_product_quantity is available in $orderRequest
-            $order->each_product_price = $catProducts->each_product_price; // Assuming the each_product_price is available in $orderRequest
-            $order->total_product_price = $catProducts->total_product_price + $order->shipping_negotiate_amount; // Assuming the total_product_price is available in $orderRequest
+            $order->category_id = $catProduct->category_id;
+            $order->sub_category_id = $catProduct->sub_category_id;
+            $order->product_id = $catProduct->product_id;
+            $order->vendor_id = $catProduct->vendor_id;
+            $order->customer_id = $catProduct->customer_id;
+            $order->attribute_id = $catProduct->attribute_id;
+            $order->price_range_id = $catProduct->price_range_id;
+            $order->product_name = $catProduct->product_name;
+            $order->pro_code = $catProduct->pro_code;
+            $order->pro_sku = $catProduct->pro_sku;
+            $order->shipping_country = $catProduct->shipping_country;
+            $order->shipping_negotiate_amount = $catProduct->shipping_negotiate_amount;
+            $order->total_product_quantity = $catProduct->total_product_quantity;
+            $order->each_product_price = $catProduct->each_product_price;
+            $order->total_product_price = $catProduct->total_product_price + $order->shipping_negotiate_amount;
+
             if(isset($vendorPercentage)){
                 $order->bran_commission_percentage = $vendorPercentage->percentage;
-                $order->vendor_profit = $catProducts->total_product_price * $vendorPercentage->percentage/100;
-
-            }
-            else{
+                $order->vendor_profit = $catProduct->total_product_price * $vendorPercentage->percentage / 100;
+            } else {
                 $order->bran_commission_percentage = 0;
                 $order->vendor_profit = 0;
-
             }
-            $order->status = 'pending'; // You may set the status to the desired default value
+
+            $order->status = 'pending';
             $order->save();
 
+            // Store the order ID
+            $orderIds[] = $order->id;
         }
+
+        // Encrypt the order IDs as a single string
+        $encryptedOrderIds = encrypt(implode(',', $orderIds));
 
         // Set your Stripe API key
         Stripe::setApiKey(config('services.stripe.secret'));
 
-            $encryptedOrderId = encrypt($order->id); // Encrypt the order ID
-            // Calculate the total amount after applying the coupon
-            $totalAmountAfterCoupon = $sumTotalAmount;
-            // ...
+        // Calculate the total amount after applying the coupon
+        $totalAmountAfterCoupon = $sumTotalAmount;
 
-            // Create a new Stripe Checkout Session
-            $session = \Stripe\Checkout\Session::create([
-                'shipping_address_collection' => ['allowed_countries' => ['US', 'CA']],
-                // 'shipping_options' => [
-                //     [
-                //         'shipping_rate_data' => [
-                //             'type' => 'fixed_amount',
-                //             'fixed_amount' => ['amount' => $data['ajax_delivery_charge'] * 100, 'currency' => 'usd'],
-                //             'display_name' => 'Cost of shipping',
-                //         ],
-                //     ],
-                // ],
-                'metadata' => ['order_id' => $order->order_id],
-                'line_items' => [
-                    [
-                        'price_data' => [
-                            'currency' => 'usd',
-                            'product_data' => ['name' => 'Your Product Amount'],
-                            'unit_amount' => $totalAmountAfterCoupon * 100, // Amount after applying the coupon
-                        ],
-                        'quantity' => 1, // Adjust the quantity if necessary
+        // Create a new Stripe Checkout Session
+        $session = \Stripe\Checkout\Session::create([
+            'shipping_address_collection' => ['allowed_countries' => ['US', 'CA']],
+            'metadata' => ['order_ids' => $encryptedOrderIds],
+            'line_items' => [
+                [
+                    'price_data' => [
+                        'currency' => 'usd',
+                        'product_data' => ['name' => 'Your Product Amount'],
+                        'unit_amount' => $totalAmountAfterCoupon * 100,
                     ],
+                    'quantity' => 1,
                 ],
-
-                'metadata' => [
-                    'order_id' =>  $order->order_id,
-
-                ],
-
-                'payment_intent_data' => [
-                    'metadata' => [
-                        'order_id' =>  $order->order_id,
-                    ]
-                ],
-
-                'mode' => 'payment',
-                'success_url' => route('success',['order' => $encryptedOrderId]),
-                'cancel_url' => route('cancel'),
-            ]);
+            ],
+            'mode' => 'payment',
+            'success_url' => route('success', ['order' => $encryptedOrderIds]),
+            'cancel_url' => route('cancel'),
+        ]);
 
         // Redirect the user to the Stripe Checkout page
         return redirect()->away($session->url);
     }
+
 
     public function payNow($id){
         // $d_id = decrypt($id);
@@ -796,100 +775,96 @@ public function autocompleteSearch(Request $request)
         return redirect()->away($session->url);
     }
 
-    public function success(Request $request, $encryptedOrderId)
+    public function success(Request $request, $encryptedOrderIds)
     {
-        $d_id = decrypt($encryptedOrderId);
+        $decryptedOrderIds = decrypt($encryptedOrderIds);
+        $orderIds = explode(',', $decryptedOrderIds);
 
-        // Find the order by ID
-        $order = Order::find($d_id);
+        foreach ($orderIds as $d_id) {
+            // Find the order by ID
+            $order = Order::find($d_id);
 
-        // Check if the order exists
-        if ($order) {
-            // Update the order status to 'Paid'
-            $order->status = 'Paid';
-            $order->order_date = date('d/m/Y');
-            $order->order_month = date('F');
-            $order->order_year = date('Y');
-            $order->save();
+            // Check if the order exists
+            if ($order) {
+                // Update the order status to 'Paid'
+                $order->status = 'Paid';
+                $order->order_date = date('d/m/Y');
+                $order->order_month = date('F');
+                $order->order_year = date('Y');
+                $order->save();
 
-            // Update the corresponding order_request status to 'Paid'
-            $orderRequest = OrderRequest::find($order->order_request_id);
-            if ($orderRequest) {
-                $orderRequest->status = 'Paid';
-                $orderRequest->save();
-            }
-
-            if(is_array(json_decode($order->product_name))){
-                // Decrement quantities based on the order data
-                $totalProductQuantity = json_decode($order->total_product_quantity, true);
-
-                foreach ($totalProductQuantity as $productId => $quantity) {
-                    // Update the product or attribute table based on the product ID
-                    $product = Product::find($productId);
-
-                    if ($product) {
-                        // Update the product table
-                        $product->stock -= $quantity;
-                        $product->save();
-                    }
+                // Update the corresponding order_request status to 'Paid'
+                $orderRequest = OrderRequest::find($order->order_request_id);
+                if ($orderRequest) {
+                    $orderRequest->status = 'Paid';
+                    $orderRequest->save();
                 }
-            }else{
-                // Decrement quantities based on the order data
-                $totalProductQuantity = json_decode($order->total_product_quantity, true);
 
-                foreach ($totalProductQuantity as $attributeId => $quantity) {
-                    if ($attributeId !== 'undefined') {
-                        // Update the attribute table
-                        $attribute = Attributes::find($attributeId);
-                        if ($attribute) {
-                            $attribute->attributes_stock -= $quantity;
-                            $attribute->save();
-                        }
-                    } else {
-                        // Update the product table
-                        $product = Product::find($order->product_id);
+                if (is_array(json_decode($order->product_name))) {
+                    // Decrement quantities based on the order data
+                    $totalProductQuantity = json_decode($order->total_product_quantity, true);
+                    foreach ($totalProductQuantity as $productId => $quantity) {
+                        // Update the product or attribute table based on the product ID
+                        $product = Product::find($productId);
                         if ($product) {
                             $product->stock -= $quantity;
                             $product->save();
                         }
                     }
+                } else {
+                    // Decrement quantities based on the order data
+                    $totalProductQuantity = json_decode($order->total_product_quantity, true);
+                    foreach ($totalProductQuantity as $attributeId => $quantity) {
+                        if ($attributeId !== 'undefined') {
+                            // Update the attribute table
+                            $attribute = Attributes::find($attributeId);
+                            if ($attribute) {
+                                $attribute->attributes_stock -= $quantity;
+                                $attribute->save();
+                            }
+                        } else {
+                            // Update the product table
+                            $product = Product::find($order->product_id);
+                            if ($product) {
+                                $product->stock -= $quantity;
+                                $product->save();
+                            }
+                        }
+                    }
                 }
+
+                $vendor_profit = new VendorProfit();
+                $vendor_profit->vendor_id = $order->vendor_id;
+                $vendor_profit->order_id = $order->id;
+                // Calculate the adjusted profit amount
+                $adjusted_profit_amount = $order->total_product_price - $order->shipping_negotiate_amount - $order->vendor_profit;
+                // Add the adjusted profit amount to the shipping_negotiate_amount
+                $vendor_profit->profit_amount = $order->shipping_negotiate_amount + $adjusted_profit_amount;
+                $vendor_profit->save();
+
+                Session::put('order_id', $order->order_id);
+                Session::put('status', $order->status);
+                Session::put('date', date('d/m/Y'));
+                Session::put('grand_total', $order['total_product_price']);
+                Session::put('payment_method', 'Card');
+
+                // Get the customer and vendor details
+                $customer = User::find($order->customer_id);
+                $vendor = User::find($order->vendor_id);
+
+                // Send email to the customer
+                Mail::to($customer->email)->send(new OrderNotification($order));
+
+                // Send email to the vendor/seller
+                Mail::to($vendor->email)->send(new OrderNotificationVendor($order));
             }
-
-            $vendor_profit = new VendorProfit();
-            $vendor_profit->vendor_id = $order->vendor_id;
-            $vendor_profit->order_id = $order->id;
-            // Calculate the adjusted profit amount
-            $adjusted_profit_amount = $order->total_product_price - $order->shipping_negotiate_amount - $order->vendor_profit;
-            // Add the adjusted profit amount to the shipping_negotiate_amount
-            $vendor_profit->profit_amount = $order->shipping_negotiate_amount + $adjusted_profit_amount;
-            $vendor_profit->save();
-
-            Session::put('order_id',$order->order_id);
-            Session::put('status',$order->status);
-            Session::put('date',date('d/m/Y'));
-            Session::put('grand_total',$order['total_product_price']);
-            Session::put('payment_method','Card');
-
-
-            // Get the customer and vendor details
-            $customer = User::find($order->customer_id);
-            $vendor = User::find($order->vendor_id);
-
-            // Send email to the customer
-            Mail::to($customer->email)->send(new OrderNotification($order));
-
-            // Send email to the vendor/seller
-            Mail::to($vendor->email)->send(new OrderNotificationVendor($order));
-            
-            Session::forget('session_id');
-            // Return the success view
-            return view('front.success');
-        } else {
-            // Handle the case when the order does not exist
-            // Redirect or show an error message
         }
+
+        Session::forget('session_id');
+        // Return the success view
+        return view('front.success');
     }
+
 
 
     public function orders()

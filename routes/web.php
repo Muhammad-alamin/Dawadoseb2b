@@ -516,6 +516,10 @@ Route::post('/request-order', [OrderController::class, 'requestOrder'])->name('r
 Route::post('/add-to-cart', [OrderController::class, 'addToCart'])->name('add-to-cart')->middleware('web');
 Route::match(['get','post'], '/cart', [CartController::class, 'cart'])->name('Cart');
 Route::delete('/cart/{id}', [CartController::class, 'delete'])->name('cart.delete');
+//cart count ajax
+Route::get('/cart-count', function () {
+    return getCartCount();
+});
 
 
 //cartPayment

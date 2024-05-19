@@ -748,6 +748,23 @@ return [
     'enter_your_email' => 'Enter Your Email',
     'write_your_message' => 'Write Your Message',
     'send_your_message' => 'Send Your Message',
+    'cart' => 'Cart',
+    'home' => 'Home',
+    'image' => 'Image',
+    'product_name' => 'Product Name',
+    'price' => 'Price',
+    'action' => 'Action',
+    'total_price' => 'Total Price',
+    'continue_shopping' => 'Continue Shopping',
+    'check_out' => 'Check Out',
+    'cart_empty' => 'Your cart is empty',
+    'order_received' => 'Thank you for your order. Your order has been received.',
+    'order_status' => 'Order Status',
+    'order_placed' => 'Order Placed',
+    'order_number' => 'Order Number',
+    'total_amount' => 'Total Amount',
+    'payment_method' => 'Payment Method',
+    'continue_shopping' => 'Continue Shopping',
 
 ];
 

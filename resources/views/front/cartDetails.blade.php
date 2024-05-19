@@ -6,14 +6,14 @@
         <div class="row">
             <div class="col-sm-6">
                 <div class="page-title">
-                    <h2>cart</h2>
+                    <h2>@lang('public.cart')</h2>
                 </div>
             </div>
             <div class="col-sm-6">
                 <nav aria-label="breadcrumb" class="theme-breadcrumb">
                     <ol class="breadcrumb">
-                        <li class="breadcrumb-item"><a href="index.html">Home</a></li>
-                        <li class="breadcrumb-item active">cart</li>
+                        <li class="breadcrumb-item"><a href="{{ route('home') }}">@lang('public.home')</a></li>
+                        <li class="breadcrumb-item active">@lang('public.cart')</li>
                     </ol>
                 </nav>
             </div>
@@ -26,15 +26,16 @@
 <!--section start-->
 <section class="cart-section section-b-space">
     <div class="container">
+        @if(count($carts) > 0)
         <div class="row">
             <div class="col-sm-12 table-responsive-xs">
                 <table class="table cart-table">
                     <thead>
                         <tr class="table-head">
-                            <th scope="col">image</th>
-                            <th scope="col">product name</th>
-                            <th scope="col">price</th>
-                            <th scope="col">action</th>
+                            <th scope="col">@lang('public.image')</th>
+                            <th scope="col">@lang('public.product_name')</th>
+                            <th scope="col">@lang('public.price')</th>
+                            <th scope="col">@lang('public.action')</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -64,7 +65,7 @@
                     <table class="table cart-table">
                         <tfoot>
                             <tr>
-                                <td>total price :</td>
+                                <td>@lang('public.total_price') :</td>
                                 <td>
                                     <h2 id="total-price">${{ number_format($carts->sum('total_product_price'), 2) }}</h2>
                                 </td>
@@ -75,9 +76,25 @@
             </div>
         </div>
         <div class="row cart-buttons">
-            <div class="col-6"><a href="#" class="btn btn-solid">continue shopping</a></div>
-            <div class="col-6"><a href="{{ route('cartPayment') }}" class="btn btn-solid">check out</a></div>
+            <div class="col-6"><a href="{{ route('front.shop') }}" class="btn btn-solid">@lang('public.continue_shopping')</a></div>
+            <div class="col-6"><a href="{{ route('cartPayment') }}" class="btn btn-solid">@lang('public.check_out')</a></div>
         </div>
+        @else
+        <br>
+        <br>
+        <!-- Start of Page Content -->
+        <div class="page-content mb-10 pb-2">
+            <div class="container">
+                <div class="text-center" style="text-align: center; justify-items: center">
+                    <h4 class="text-danger text-center font-size-lg">@lang('public.cart_empty')</h4>
+                    <br>
+                    <a class="button text-center btn btn-rounded btn-dark" href="{{route('front.shop')}}">@lang('public.continue_shopping')</a>
+                </div>
+            </div>
+            <!-- End of Compare Table -->
+        </div>
+        <!-- End of Page Content -->
+        @endif
     </div>
 </section>
 <!--section end-->

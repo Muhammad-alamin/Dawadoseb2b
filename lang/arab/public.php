@@ -740,6 +740,23 @@ return [
     'enter_your_email' => 'ادخل بريدك الإلكتروني',
     'write_your_message' => 'اكتب رسالتك',
     'send_your_message' => 'إرسال رسالتك',
+    'cart' => 'عربة التسوق',
+    'home' => 'الرئيسية',
+    'image' => 'الصورة',
+    'product_name' => 'اسم المنتج',
+    'price' => 'السعر',
+    'action' => 'إجراء',
+    'total_price' => 'السعر الإجمالي',
+    'continue_shopping' => 'مواصلة التسوق',
+    'check_out' => 'إتمام الشراء',
+    'cart_empty' => 'عربة التسوق فارغة',
+    'order_received' => 'شكرًا لطلبك. تم استلام طلبك.',
+    'order_status' => 'حالة الطلب',
+    'order_placed' => 'تم تقديم الطلب',
+    'order_number' => 'رقم الطلب',
+    'total_amount' => 'المبلغ الإجمالي',
+    'payment_method' => 'طريقة الدفع',
+    'continue_shopping' => 'متابعة التسوق',
 
 ];
 

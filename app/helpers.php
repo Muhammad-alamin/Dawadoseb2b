@@ -9,4 +9,8 @@ function cartCount(){
     return $cartItem;
 }
 
+function getCartCount() {
+    return response()->json(['count' => cartCount()]);
+}
+
 ?>

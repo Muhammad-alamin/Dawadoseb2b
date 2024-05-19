@@ -183,7 +183,7 @@
             </div>
         </div>
         <div class="text-center mt-4" style="margin-bottom: 30px">
-            <a href="{{ route('pay.now', encrypt($invoices->id)) }}" class="btn btn-primary btn-lg">Pay Now</a>
+            <a href="{{ route('pay.now', $invoices->id) }}" class="btn btn-primary btn-lg">Pay Now</a>
         </div>
     </div>
 </div>
