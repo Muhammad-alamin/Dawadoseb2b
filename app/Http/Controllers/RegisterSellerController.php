@@ -25,7 +25,7 @@ class RegisterSellerController extends Controller
             'email' => 'required|unique:users',
             'mobile' => 'required|unique:users',
             'password' => 'required|confirmed',
-            'g-recaptcha-response' => 'required|captcha',
+            // 'g-recaptcha-response' => 'required|captcha',
         ]);
 
         $user = new User();

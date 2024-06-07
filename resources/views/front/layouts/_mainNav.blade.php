@@ -834,7 +834,7 @@
                          @if (isset($header_contents->logo))
                         <div class="brand-logo">
                             <a href="{{ route('home') }}"><img src="{{asset($header_contents->logo)}}"
-                                    class="img-fluid blur-up lazyload" alt=""></a>
+                                    class="img-fluid blur-up lazyload" alt="" style="width: 200px; height: 100px;"></a>
                         </div>
                         @endif
                     </div>

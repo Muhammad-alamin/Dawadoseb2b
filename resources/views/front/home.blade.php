@@ -67,7 +67,7 @@
       <div class="vector-slide-8 category-slide margin-default ratio_square">
         @foreach ($vendors as $vendor)
         <div>
-            <a href="#">
+            <a href="{{ route('vendor.details',encrypt($vendor->id)) }}">
               <div class="img-category">
                 <div class="img-sec">
                   <img src="{{ asset('images/logo/'. $vendor->logo) }}" class="img-fluid" alt="">
@@ -110,7 +110,7 @@
       <div class="vector-slide-8 category-slide margin-default ratio_square">
         @foreach ($featured_vendors as $vendor)
         <div>
-            <a href="#">
+            <a href="{{ route('vendor.details',encrypt($vendor->id)) }}">
               <div class="img-category">
                 <div class="img-sec">
                   <img src="{{ asset('images/logo/'. $vendor->logo) }}" class="img-fluid" alt="">
